@@ -1,0 +1,228 @@
+{
+  "_readme": "Data för gravergrav.se/costarica. Fyll i matcher (date = ISO med tidszon -06:00, Costa Rica-tid), resultat (hs/as, null = ej spelad) och flödesinlägg. Tabellerna räknas ut automatiskt.",
+  "tournament": {
+    "name": "World Medical Football Championships",
+    "edition": "WMFC Costa Rica 2026",
+    "cup": "Morell Cup",
+    "start": "2026-12-12",
+    "end": "2026-12-19",
+    "venues": [
+      "Proyecto Gol, San José",
+      "Estadio de Piedades, Santa Ana"
+    ],
+    "format": "24 lag i sex grupper om fyra. Slutspelsformatet är inte bekräftat ännu."
+  },
+  "player": {
+    "name": "Tomas",
+    "team": "SWE"
+  },
+  "teams": {
+    "CRC": {
+      "name": "Costa Rica",
+      "flag": "cr"
+    },
+    "HUN": {
+      "name": "Ungern",
+      "flag": "hu"
+    },
+    "USA": {
+      "name": "USA",
+      "flag": "us"
+    },
+    "NZL": {
+      "name": "Nya Zeeland",
+      "flag": "nz"
+    },
+    "GBR": {
+      "name": "Storbritannien",
+      "flag": "gb"
+    },
+    "CAT": {
+      "name": "Katalonien",
+      "flag": null
+    },
+    "PAN": {
+      "name": "Panama",
+      "flag": "pa"
+    },
+    "CAN": {
+      "name": "Kanada",
+      "flag": "ca"
+    },
+    "IRL": {
+      "name": "Irland",
+      "flag": "ie"
+    },
+    "AUS": {
+      "name": "Australien",
+      "flag": "au"
+    },
+    "POR": {
+      "name": "Portugal",
+      "flag": "pt"
+    },
+    "COA": {
+      "name": "Colombia A",
+      "flag": "co"
+    },
+    "BRA": {
+      "name": "Brasilien",
+      "flag": "br"
+    },
+    "UKR": {
+      "name": "Ukraina",
+      "flag": "ua"
+    },
+    "CHI": {
+      "name": "Chile",
+      "flag": "cl"
+    },
+    "SWE": {
+      "name": "Sverige",
+      "flag": "se"
+    },
+    "CZE": {
+      "name": "Tjeckien",
+      "flag": "cz"
+    },
+    "VEN": {
+      "name": "Venezuela",
+      "flag": "ve"
+    },
+    "ESP": {
+      "name": "Spanien",
+      "flag": "es"
+    },
+    "ECU": {
+      "name": "Ecuador",
+      "flag": "ec"
+    },
+    "GER": {
+      "name": "Tyskland",
+      "flag": "de"
+    },
+    "MEX": {
+      "name": "Mexiko",
+      "flag": "mx"
+    },
+    "POL": {
+      "name": "Polen",
+      "flag": "pl"
+    },
+    "COB": {
+      "name": "Colombia B",
+      "flag": "co"
+    }
+  },
+  "groups": {
+    "A": [
+      "CRC",
+      "HUN",
+      "USA",
+      "NZL"
+    ],
+    "B": [
+      "GBR",
+      "CAT",
+      "PAN",
+      "CAN"
+    ],
+    "C": [
+      "IRL",
+      "AUS",
+      "POR",
+      "COA"
+    ],
+    "D": [
+      "BRA",
+      "UKR",
+      "CHI",
+      "SWE"
+    ],
+    "E": [
+      "CZE",
+      "VEN",
+      "ESP",
+      "ECU"
+    ],
+    "F": [
+      "GER",
+      "MEX",
+      "POL",
+      "COB"
+    ]
+  },
+  "matches": [
+    {
+      "id": "D1",
+      "group": "D",
+      "home": "SWE",
+      "away": "BRA",
+      "date": null,
+      "venue": null,
+      "hs": null,
+      "as": null,
+      "tomas": null
+    },
+    {
+      "id": "D2",
+      "group": "D",
+      "home": "SWE",
+      "away": "UKR",
+      "date": null,
+      "venue": null,
+      "hs": null,
+      "as": null,
+      "tomas": null
+    },
+    {
+      "id": "D3",
+      "group": "D",
+      "home": "SWE",
+      "away": "CHI",
+      "date": null,
+      "venue": null,
+      "hs": null,
+      "as": null,
+      "tomas": null
+    },
+    {
+      "id": "D4",
+      "group": "D",
+      "home": "BRA",
+      "away": "UKR",
+      "date": null,
+      "venue": null,
+      "hs": null,
+      "as": null
+    },
+    {
+      "id": "D5",
+      "group": "D",
+      "home": "CHI",
+      "away": "BRA",
+      "date": null,
+      "venue": null,
+      "hs": null,
+      "as": null
+    },
+    {
+      "id": "D6",
+      "group": "D",
+      "home": "UKR",
+      "away": "CHI",
+      "date": null,
+      "venue": null,
+      "hs": null,
+      "as": null
+    }
+  ],
+  "feed": [
+    {
+      "date": "2026-12-12T18:00:00-06:00",
+      "title": "Lottningen klar: Sverige i grupp D",
+      "text": "Brasilien, Ukraina och Chile. Två sydamerikanska läkarlag mot en man som delvis växte upp i Uruguay. Vi räknar som vanligt med katastrof.",
+      "image": null
+    }
+  ]
+}
