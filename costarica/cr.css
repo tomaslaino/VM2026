@@ -83,3 +83,13 @@
   .cr-card { padding: 16px; }
   .cr-line { gap: 6px; font-size: 14px; }
 }
+
+/* Egen bakgrund: Costa Rica-skymning (ersätter VM-sidans USA-bild). */
+.site-bg {
+  background:
+    linear-gradient(180deg, rgba(8,16,36,.4), rgba(5,11,26,.55)),
+    linear-gradient(100deg, rgba(5,10,20,.7) 0%, rgba(6,12,24,.3) 30%, transparent 60%),
+    linear-gradient(180deg, transparent 56%, rgba(5,10,22,.6) 100%),
+    url("bg.svg?v=1") center 60% / cover no-repeat #0a1426;
+  filter: saturate(.95) brightness(.9);
+}

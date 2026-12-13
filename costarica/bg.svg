@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060d1f"/>
+      <stop offset=".38" stop-color="#12234a"/>
+      <stop offset=".58" stop-color="#4a2c5a"/>
+      <stop offset=".7" stop-color="#b8475a"/>
+      <stop offset=".8" stop-color="#f08a4b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#ff9a52" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flood" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/>
+      <stop offset=".25" stop-color="#fff2c0" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff2c0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6d6" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#fff6d6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="smoke" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#9aa3b8" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#9aa3b8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pitch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6b3e"/>
+      <stop offset="1" stop-color="#0b2a1a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Himmel + sol vid horisonten -->
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <circle cx="1180" cy="800" r="330" fill="url(#sun)"/>
+  <g fill="#fff" opacity=".7">
+    <circle cx="140" cy="90" r="1.6"/><circle cx="320" cy="170" r="1.1"/><circle cx="520" cy="60" r="1.4"/>
+    <circle cx="760" cy="140" r="1"/><circle cx="980" cy="70" r="1.5"/><circle cx="1240" cy="120" r="1.1"/>
+    <circle cx="1460" cy="50" r="1.3"/><circle cx="1680" cy="150" r="1"/><circle cx="1840" cy="80" r="1.6"/>
+    <circle cx="420" cy="260" r=".9"/><circle cx="1100" cy="230" r=".9"/><circle cx="1560" cy="260" r="1"/>
+  </g>
+
+  <!-- Vulkan (Arenal-siluett) med rökplym -->
+  <path d="M1060,640 C1100,600 1130,560 1160,540 C1175,528 1185,520 1200,510 C1215,520 1225,528 1240,540 C1270,560 1300,600 1340,640 C1400,690 1480,720 1560,760 L1560,900 L900,900 L900,760 C960,720 1010,680 1060,640 Z" fill="#241a36"/>
+  <path d="M1188,512 C1170,470 1190,430 1175,390 C1160,350 1190,310 1215,290 C1200,330 1225,360 1218,400 C1212,440 1230,470 1212,512 Z" fill="url(#smoke)"/>
+
+  <!-- Bergskedjor -->
+  <path d="M0,700 C180,640 320,660 480,610 C640,560 760,640 920,650 C1080,660 1180,720 1360,700 C1540,680 1700,620 1920,650 L1920,1080 L0,1080 Z" fill="#1b1830"/>
+  <path d="M0,770 C160,740 300,760 460,730 C640,700 820,760 1000,770 C1200,780 1380,740 1560,750 C1720,758 1840,730 1920,740 L1920,1080 L0,1080 Z" fill="#14182a"/>
+
+  <!-- Djungelkant -->
+  <path d="M0,840 C30,815 60,830 90,812 C120,796 150,820 180,806 C210,792 240,815 270,800 C300,786 330,812 360,798 C390,784 420,810 450,796 C480,782 510,806 540,794 C570,782 600,808 630,795 C660,782 690,806 720,796 L720,1080 L0,1080 Z" fill="#0d1a1c"/>
+  <path d="M1200,820 C1230,800 1260,818 1290,804 C1320,790 1350,812 1380,798 C1410,784 1440,808 1470,795 C1500,782 1530,806 1560,792 C1590,778 1620,802 1650,790 C1680,778 1710,800 1740,788 C1780,772 1820,796 1860,784 C1890,775 1910,790 1920,786 L1920,1080 L1200,1080 Z" fill="#0d1a1c"/>
+
+  <!-- Fotbollsplan i perspektiv -->
+  <path d="M520,860 L1400,860 L1920,1080 L0,1080 Z" fill="url(#pitch)"/>
+  <g fill="none" stroke="#e8f5ea" stroke-opacity=".35" stroke-width="3">
+    <path d="M560,870 L1360,870 L1820,1080"/>
+    <path d="M560,870 L100,1080"/>
+    <path d="M960,870 L960,1080"/>
+    <ellipse cx="960" cy="960" rx="190" ry="48"/>
+  </g>
+  <g fill="#000" opacity=".12">
+    <path d="M610,860 L700,860 L470,1080 L300,1080 Z"/><path d="M790,860 L880,860 L800,1080 L640,1080 Z"/>
+    <path d="M1040,860 L1130,860 L1300,1080 L1140,1080 Z"/><path d="M1220,860 L1310,860 L1640,1080 L1470,1080 Z"/>
+  </g>
+
+  <!-- Strålkastarmaster -->
+  <g>
+    <path d="M300,880 L160,330 L240,330 Z" fill="url(#beam)" opacity=".0"/>
+    <rect x="196" y="330" width="8" height="560" fill="#0a0f1a"/>
+    <rect x="160" y="300" width="80" height="34" rx="3" fill="#0a0f1a"/>
+    <circle cx="200" cy="316" r="110" fill="url(#flood)"/>
+    <path d="M170,334 L230,334 L620,900 L340,900 Z" fill="url(#beam)"/>
+
+    <rect x="1716" y="330" width="8" height="560" fill="#0a0f1a"/>
+    <rect x="1680" y="300" width="80" height="34" rx="3" fill="#0a0f1a"/>
+    <circle cx="1720" cy="316" r="110" fill="url(#flood)"/>
+    <path d="M1690,334 L1750,334 L1580,900 L1300,900 Z" fill="url(#beam)"/>
+  </g>
+
+  <!-- Palmer -->
+  <g fill="#070d12">
+    <path d="M70,1080 C80,960 95,860 120,760 L130,762 C108,860 96,960 92,1080 Z"/>
+    <g transform="translate(124,758)">
+      <path d="M0,0 C-60,-30 -130,-20 -180,20 C-120,-10 -60,-12 0,6 Z"/>
+      <path d="M0,0 C-40,-60 -100,-90 -160,-80 C-100,-60 -50,-40 0,4 Z"/>
+      <path d="M0,0 C20,-70 70,-110 130,-110 C80,-80 40,-50 4,4 Z"/>
+      <path d="M0,0 C60,-30 130,-20 180,24 C120,-4 60,-8 2,6 Z"/>
+      <path d="M0,0 C30,20 60,70 70,120 C40,80 20,50 -2,8 Z"/>
+      <path d="M0,0 C-30,20 -70,60 -80,110 C-50,70 -25,40 0,6 Z"/>
+    </g>
+    <path d="M1830,1080 C1820,970 1800,890 1770,800 L1780,796 C1812,886 1834,970 1850,1080 Z"/>
+    <g transform="translate(1775,798)">
+      <path d="M0,0 C-60,-30 -130,-20 -180,20 C-120,-10 -60,-12 0,6 Z"/>
+      <path d="M0,0 C-30,-70 -80,-100 -140,-100 C-90,-70 -50,-40 0,4 Z"/>
+      <path d="M0,0 C30,-60 90,-90 150,-80 C90,-60 50,-40 4,4 Z"/>
+      <path d="M0,0 C60,-20 120,0 160,40 C110,14 60,6 2,6 Z"/>
+      <path d="M0,0 C-20,30 -50,70 -56,120 C-34,80 -18,46 0,6 Z"/>
+    </g>
+    <path d="M1650,1080 C1648,1000 1640,940 1626,880 L1634,878 C1650,940 1660,1000 1666,1080 Z" opacity=".9"/>
+    <g transform="translate(1630,880)" opacity=".9">
+      <path d="M0,0 C-40,-20 -90,-14 -120,14 C-80,-6 -40,-8 0,4 Z"/>
+      <path d="M0,0 C20,-46 60,-70 100,-66 C60,-50 30,-30 2,3 Z"/>
+      <path d="M0,0 C40,-14 84,0 110,26 C76,8 40,4 2,4 Z"/>
+      <path d="M0,0 C-20,-46 -56,-66 -94,-60 C-56,-44 -28,-26 0,3 Z"/>
+    </g>
+  </g>
+</svg>
