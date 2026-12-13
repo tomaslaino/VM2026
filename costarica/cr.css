@@ -113,3 +113,13 @@
   }
   .cr-next { max-width: none; justify-self: stretch; }
 }
+
+/* Språkväljare (flaggor) */
+.cr-lang { margin-left: auto; display: flex; gap: 8px; }
+.cr-lang button {
+  padding: 4px; border-radius: 8px; border: 1px solid var(--line); background: rgba(8,15,26,.5);
+  cursor: pointer; opacity: .55; transition: opacity .15s, border-color .15s, transform .15s; line-height: 0;
+}
+.cr-lang button:hover { opacity: .9; }
+.cr-lang button.is-on { opacity: 1; border-color: var(--cr-sun, #e8b84a); }
+.cr-lang img { width: 30px; height: 20px; object-fit: cover; border-radius: 3px; display: block; }

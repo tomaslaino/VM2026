@@ -1,5 +1,5 @@
 {
-  "_readme": "Data för gravergrav.se/costarica. Fyll i matcher (date = ISO med tidszon -06:00, Costa Rica-tid), resultat (hs/as, null = ej spelad) och flödesinlägg. Tabellerna räknas ut automatiskt.",
+  "_readme": "Data för gravergrav.se/costarica. Fält med _es är spanska (rioplatensiska) versionen; saknas den visas svenskan. Matcher: date = ISO med tidszon (Costa Rica = -06:00), hs/as = mål (null = ej spelad), tomas/tomas_es = rad om Tomas insats. Tabellerna räknas ut automatiskt.",
   "tournament": {
     "name": "World Medical Football Championships",
     "edition": "WMFC Costa Rica 2026",
@@ -19,98 +19,122 @@
   "teams": {
     "CRC": {
       "name": "Costa Rica",
+      "name_es": "Costa Rica",
       "flag": "cr"
     },
     "HUN": {
       "name": "Ungern",
+      "name_es": "Hungría",
       "flag": "hu"
     },
     "USA": {
       "name": "USA",
+      "name_es": "Estados Unidos",
       "flag": "us"
     },
     "NZL": {
       "name": "Nya Zeeland",
+      "name_es": "Nueva Zelanda",
       "flag": "nz"
     },
     "GBR": {
       "name": "Storbritannien",
+      "name_es": "Gran Bretaña",
       "flag": "gb"
     },
     "CAT": {
       "name": "Katalonien",
+      "name_es": "Cataluña",
       "flag": null
     },
     "PAN": {
       "name": "Panama",
+      "name_es": "Panamá",
       "flag": "pa"
     },
     "CAN": {
       "name": "Kanada",
+      "name_es": "Canadá",
       "flag": "ca"
     },
     "IRL": {
       "name": "Irland",
+      "name_es": "Irlanda",
       "flag": "ie"
     },
     "AUS": {
       "name": "Australien",
+      "name_es": "Australia",
       "flag": "au"
     },
     "POR": {
       "name": "Portugal",
+      "name_es": "Portugal",
       "flag": "pt"
     },
     "COA": {
       "name": "Colombia A",
+      "name_es": "Colombia A",
       "flag": "co"
     },
     "BRA": {
       "name": "Brasilien",
+      "name_es": "Brasil",
       "flag": "br"
     },
     "UKR": {
       "name": "Ukraina",
+      "name_es": "Ucrania",
       "flag": "ua"
     },
     "CHI": {
       "name": "Chile",
+      "name_es": "Chile",
       "flag": "cl"
     },
     "SWE": {
       "name": "Sverige",
+      "name_es": "Suecia",
       "flag": "se"
     },
     "CZE": {
       "name": "Tjeckien",
+      "name_es": "Chequia",
       "flag": "cz"
     },
     "VEN": {
       "name": "Venezuela",
+      "name_es": "Venezuela",
       "flag": "ve"
     },
     "ESP": {
       "name": "Spanien",
+      "name_es": "España",
       "flag": "es"
     },
     "ECU": {
       "name": "Ecuador",
+      "name_es": "Ecuador",
       "flag": "ec"
     },
     "GER": {
       "name": "Tyskland",
+      "name_es": "Alemania",
       "flag": "de"
     },
     "MEX": {
       "name": "Mexiko",
+      "name_es": "México",
       "flag": "mx"
     },
     "POL": {
       "name": "Polen",
+      "name_es": "Polonia",
       "flag": "pl"
     },
     "COB": {
       "name": "Colombia B",
+      "name_es": "Colombia B",
       "flag": "co"
     }
   },
@@ -221,7 +245,9 @@
     {
       "date": "2026-12-12T18:00:00-06:00",
       "title": "Lottningen klar: Sverige i grupp D",
-      "text": "Brasilien, Ukraina och Chile. Två sydamerikanska läkarlag mot en man som delvis växte upp i Uruguay. Vi räknar som vanligt med katastrof.",
+      "title_es": "Sorteo hecho: Suecia en el grupo D",
+      "text": "Brasilien, Ukraina och Chile. Två sydamerikanska läkarlag mot en man som delvis växte upp i Uruguay och lever för Nacional. Vi räknar som vanligt med katastrof.",
+      "text_es": "Brasil, Ucrania y Chile. Dos selecciones sudamericanas de médicos contra un tipo que se crió en parte en Uruguay y vive para Nacional. Como siempre, esperamos la catástrofe.",
       "image": null
     }
   ]
