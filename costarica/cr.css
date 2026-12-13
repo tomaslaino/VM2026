@@ -93,3 +93,23 @@
     url("bg.svg?v=1") center 60% / cover no-repeat #0a1426;
   filter: saturate(.95) brightness(.9);
 }
+
+/* Hjältebild (Grok) i rubrikrutan: text till vänster, spelaren i mitten/höger. */
+.cr-hero {
+  min-height: 440px; align-items: end;
+  background:
+    linear-gradient(90deg, rgba(6,12,26,.92) 0%, rgba(6,12,26,.7) 30%, rgba(6,12,26,.1) 55%, rgba(6,12,26,0) 70%, rgba(6,12,26,.35) 100%),
+    linear-gradient(0deg, rgba(6,12,26,.75) 0%, transparent 40%),
+    url("hero.jpg?v=1") 40% 20% / cover no-repeat var(--card);
+}
+.cr-hero-txt { align-self: center; }
+.cr-next { max-width: 300px; justify-self: end; backdrop-filter: blur(6px); background: rgba(8,15,26,.6); }
+@media (max-width: 820px) {
+  .cr-hero {
+    min-height: 0; padding-top: 270px;
+    background:
+      linear-gradient(180deg, rgba(6,12,26,0) 0, rgba(6,12,26,0) 170px, #122238 310px),
+      url("hero.jpg?v=1") 44% 0 / 165% auto no-repeat #122238;
+  }
+  .cr-next { max-width: none; justify-self: stretch; }
+}
