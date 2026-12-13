@@ -15,12 +15,13 @@
       docTitle: "Paramédicos – Tomas i läkar-VM, Costa Rica 2026",
       brandSub: "Costa Rica 2026",
       lead: function (n) { return n + " och Sveriges läkarlandslag i VM för läkare. San José, Costa Rica, 12–19 december."; },
-      next: "Nästa match", noSchedule: "Schemat kommer så fort Tomas skickar det.",
+      next: "Nästa match", noSchedule: "Sveriges matchtider är inte publicerade. Gruppspelet pågår 15–22 svensk tid den 13–15 december.",
+      schedTitle: "Veckan", rulesTitle: "Så funkar Morell Cup", venuesTitle: "Arenorna", factsTitle: "Bra att veta", srcLbl: "Källor", today: "Idag", rest: "Vilodag", localNote: "Tider i svensk tid. Costa Rica ligger 7 timmar efter.", showOthers: "Visa övriga grupper",
       live: "Pågår nu (eller borde göra det)", tbd: "Tid ej klar",
       sweMatches: "Sveriges matcher", group: "Grupp", others: "Övriga grupper · Morell Cup",
       news: "Senaste nytt", noNews: "Inga uppdateringar än.",
       team: "Lag", cols: ["S", "V", "O", "F"],
-      format: "24 lag i sex grupper om fyra. Slutspelsformatet är inte bekräftat ännu.",
+      
       foot: "World Medical Football Championships · Morell Cup · San José, Costa Rica, 12–19 december 2026 · Uppdateras för hand",
       loadErr: "Kunde inte ladda datan. Ladda om sidan.",
       langLbl: "Språk"
@@ -30,12 +31,13 @@
       docTitle: "Paramédicos – Tomas en el Mundial de Médicos, Costa Rica 2026",
       brandSub: "Costa Rica 2026",
       lead: function (n) { return n + " y la selección sueca de médicos en el Mundial de Fútbol Médico. San José, Costa Rica, del 12 al 19 de diciembre."; },
-      next: "Próximo partido", noSchedule: "El fixture llega apenas Tomas nos lo mande, bo.",
+      next: "Próximo partido", noSchedule: "Los horarios de Suecia no están publicados. La fase de grupos se juega de 11 a 18 (hora de Uruguay) del 13 al 15 de diciembre.",
+      schedTitle: "La semana", rulesTitle: "Cómo es la Morell Cup", venuesTitle: "Las canchas", factsTitle: "Para saber", srcLbl: "Fuentes", today: "Hoy", rest: "Día libre", localNote: "Horarios en hora de Uruguay. Costa Rica está 3 horas atrás.", showOthers: "Ver los otros grupos",
       live: "Se está jugando (o debería)", tbd: "Horario a confirmar",
       sweMatches: "Partidos de Suecia", group: "Grupo", others: "Los otros grupos · Morell Cup",
       news: "Últimas novedades", noNews: "Todavía no hay novedades.",
       team: "Equipo", cols: ["PJ", "G", "E", "P"],
-      format: "24 equipos en seis grupos de cuatro. El formato de la fase final todavía no está confirmado.",
+      
       foot: "World Medical Football Championships · Morell Cup · San José, Costa Rica, 12 al 19 de diciembre de 2026 · Se actualiza a mano",
       loadErr: "No se pudieron cargar los datos. Recargá la página.",
       langLbl: "Idioma"
@@ -184,6 +186,44 @@
     }).join("") + "</ol>";
   }
 
+  /* ---------- Veckan ---------- */
+  function dayKey(iso) { return new Date(iso).toLocaleDateString("sv-SE", { timeZone: "America/Costa_Rica" }); }
+  function hm(iso) { return fmtDate(iso, { hour: "2-digit", minute: "2-digit" }); }
+  function scheduleHtml() {
+    var todayCR = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Costa_Rica" });
+    return '<ol class="cr-week">' + (D.schedule || []).map(function (s) {
+      var dt = new Date(s.day + "T12:00:00-06:00");
+      var dname = dt.toLocaleDateString(T().locale, { weekday: "short", timeZone: "America/Costa_Rica" });
+      var dnum = dt.toLocaleDateString(T().locale, { day: "numeric", month: "short", timeZone: "America/Costa_Rica" });
+      var time = s.from ? hm(s.from) + (s.to ? "–" + hm(s.to) : "") : "";
+      var cls = (s.day === todayCR ? " is-today" : "") + (s.rest ? " is-rest" : "") + (s.day < todayCR ? " is-past" : "");
+      var note = loc(s, "note");
+      return '<li class="cr-day' + cls + '"><div class="cr-day-d"><b>' + esc(dname) + "</b><span>" + esc(dnum) + "</span></div>" +
+        '<div class="cr-day-b"><div class="cr-day-t">' + esc(loc(s, "title")) + (s.day === todayCR ? ' <em>' + T().today + "</em>" : "") + "</div>" +
+        (time || note ? '<div class="cr-day-n">' + esc([time, note].filter(Boolean).join(" · ")) + "</div>" : "") + "</div></li>";
+    }).join("") + '</ol><p class="cr-muted">' + T().localNote + "</p>";
+  }
+  function rulesHtml() {
+    return '<ul class="cr-rules">' + (D.rules || []).map(function (r) {
+      return '<li><span class="cr-ic" aria-hidden="true">' + r.k + "</span><div><b>" + esc(loc(r, "t")) + "</b><p>" + esc(loc(r, "d")) + "</p></div></li>";
+    }).join("") + "</ul>";
+  }
+  function venuesHtml() {
+    return '<ul class="cr-venues">' + (D.venues || []).map(function (v) {
+      return "<li><b>" + esc(v.name) + '</b> <span class="cr-muted-i">' + esc(v.where) + "</span><p>" + esc(loc(v, "note")) + "</p></li>";
+    }).join("") + "</ul>";
+  }
+  function factsHtml() {
+    return '<div class="cr-facts">' + (D.facts || []).map(function (f) {
+      return '<div class="cr-fact"><b>' + esc(loc(f, "t")) + "</b><p>" + esc(loc(f, "d")) + "</p></div>";
+    }).join("") + "</div>";
+  }
+  function sourcesHtml() {
+    return '<p class="cr-src">' + T().srcLbl + ": " + (D.sources || []).map(function (s) {
+      return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>";
+    }).join(" · ") + "</p>";
+  }
+
   function render() {
     document.documentElement.lang = lang === "es" ? "es-UY" : "sv";
     document.title = T().docTitle;
@@ -199,12 +239,16 @@
     view.innerHTML = heroHtml() +
       '<div class="cr-grid">' +
         '<section class="cr-card cr-card--main"><h2>' + T().sweMatches + '</h2><ul class="cr-matches">' + sweMatches.map(matchHtml).join("") + "</ul></section>" +
-        '<section class="cr-card"><h2>' + T().group + " D</h2>" + tableHtml("D", true) + '<p class="cr-muted">' + esc(T().format) + "</p></section>" +
-        '<section class="cr-card cr-card--feed"><h2>' + T().news + "</h2>" + feedHtml() + "</section>" +
+        '<section class="cr-card"><h2>' + T().group + " D</h2>" + tableHtml("D", true) + '<p class="cr-muted">' + esc(loc(D.tournament, "format")) + "</p></section>" +
+        '<section class="cr-card"><h2>' + T().schedTitle + "</h2>" + scheduleHtml() + "</section>" +
+        '<section class="cr-card"><h2>' + T().news + "</h2>" + feedHtml() + "</section>" +
+        '<section class="cr-card cr-span"><h2>' + T().rulesTitle + "</h2>" + rulesHtml() + "</section>" +
+        '<section class="cr-card"><h2>' + T().venuesTitle + "</h2>" + venuesHtml() + "</section>" +
+        '<section class="cr-card"><h2>' + T().factsTitle + "</h2>" + factsHtml() + "</section>" +
       "</div>" +
-      '<section class="cr-card cr-others"><h2>' + T().others + '</h2><div class="cr-others-grid">' +
+      '<details class="cr-card cr-others"><summary><h2>' + T().others + '</h2></summary><div class="cr-others-grid">' +
         others.map(function (g) { return '<div class="cr-grp"><h3>' + T().group + " " + g + "</h3>" + tableHtml(g, false) + "</div>"; }).join("") +
-      "</div></section>";
+      "</div></details>" + sourcesHtml();
     tick();
   }
 

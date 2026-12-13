@@ -123,3 +123,39 @@
 .cr-lang button:hover { opacity: .9; }
 .cr-lang button.is-on { opacity: 1; border-color: var(--cr-sun, #e8b84a); }
 .cr-lang img { width: 30px; height: 20px; object-fit: cover; border-radius: 3px; display: block; }
+
+/* ---------- Veckan, regler, arenor, fakta ---------- */
+.cr-span { grid-column: 1 / -1; }
+.cr-card--feed { grid-column: auto; }
+.cr-week { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cr-day { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 8px 10px; border-radius: var(--radius-sm); }
+.cr-day.is-today { background: rgba(45,184,122,.12); box-shadow: inset 3px 0 0 var(--cr-green); }
+.cr-day.is-past { opacity: .5; }
+.cr-day.is-rest .cr-day-t { color: var(--ink-soft); font-style: italic; }
+.cr-day-d { display: flex; flex-direction: column; line-height: 1.1; }
+.cr-day-d b { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
+.cr-day-d span { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--bone); }
+.cr-day-t { font-weight: 600; }
+.cr-day-t em { font-style: normal; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; background: var(--cr-green); color: #04130b; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
+.cr-day-n { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+
+.cr-rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px 22px; }
+.cr-rules li { display: flex; gap: 12px; align-items: flex-start; }
+.cr-ic { flex-shrink: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--line); font-size: 18px; }
+.cr-rules b, .cr-venues b, .cr-fact b { display: block; font-size: 15px; }
+.cr-rules p, .cr-venues p, .cr-fact p { margin: 3px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+
+.cr-venues { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cr-venues b { display: inline; }
+.cr-muted-i { color: var(--ink-soft); font-size: 13px; }
+.cr-facts { display: grid; gap: 14px; }
+.cr-fact { padding-left: 12px; border-left: 2px solid var(--cr-sun); }
+
+details.cr-others > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+details.cr-others > summary::-webkit-details-marker { display: none; }
+details.cr-others > summary h2 { margin: 0; }
+details.cr-others > summary::after { content: "+"; font-family: var(--display); font-size: 28px; color: var(--ink-soft); }
+details.cr-others[open] > summary::after { content: "–"; }
+details.cr-others[open] > summary { margin-bottom: 14px; }
+.cr-src { margin: 16px 2px 0; font-size: 12px; color: var(--ink-soft); }
+.cr-src a { color: var(--ink-soft); }

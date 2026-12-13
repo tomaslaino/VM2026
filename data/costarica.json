@@ -10,7 +10,9 @@
       "Proyecto Gol, San José",
       "Estadio de Piedades, Santa Ana"
     ],
-    "format": "24 lag i sex grupper om fyra. Slutspelsformatet är inte bekräftat ännu."
+    "format": "24 lag i sex grupper om fyra. Gruppspel 13–15 december, slutspel 17–19 december.",
+    "format_es": "24 equipos en seis grupos de cuatro. Fase de grupos del 13 al 15 de diciembre, fase final del 17 al 19.",
+    "source": "https://wmfc2026.com/news"
   },
   "player": {
     "name": "Tomas",
@@ -243,12 +245,190 @@
   ],
   "feed": [
     {
+      "date": "2026-12-13T07:00:00-06:00",
+      "title": "Avspark i dag – gruppspelet startar 15:00 svensk tid",
+      "title_es": "Hoy arranca – la fase de grupos empieza a las 11:00 de Uruguay",
+      "text": "Matcherna spelas mellan 08:00 och 15:00 lokal tid, alltså 15:00–22:00 hemma i Sverige. Sveriges tider har inte publicerats offentligt, så de läggs in här så fort vi får dem.",
+      "text_es": "Los partidos se juegan de 8:00 a 15:00 hora local, o sea de 11:00 a 18:00 en Uruguay. Los horarios de Suecia no se publicaron, así que los subimos apenas los tengamos.",
+      "image": null
+    },
+    {
       "date": "2026-12-12T18:00:00-06:00",
       "title": "Lottningen klar: Sverige i grupp D",
       "title_es": "Sorteo hecho: Suecia en el grupo D",
       "text": "Brasilien, Ukraina och Chile. Två sydamerikanska läkarlag mot en uruguayan. Vi räknar som vanligt med katastrof.",
       "text_es": "Brasil, Ucrania y Chile. Dos selecciones sudamericanas de médicos contra un uruguayo. Como siempre, esperamos la catástrofe.",
       "image": null
+    }
+  ],
+  "schedule": [
+    {
+      "day": "2026-12-12",
+      "title": "Invigning & lottning",
+      "title_es": "Ceremonia inaugural y sorteo",
+      "note": "18:00 lokal tid · Costa Rica Convention Center",
+      "note_es": "18:00 hora local · Costa Rica Convention Center"
+    },
+    {
+      "day": "2026-12-13",
+      "from": "2026-12-13T08:00:00-06:00",
+      "to": "2026-12-13T15:00:00-06:00",
+      "title": "Gruppspel, omgång 1",
+      "title_es": "Fase de grupos, fecha 1"
+    },
+    {
+      "day": "2026-12-14",
+      "from": "2026-12-14T08:00:00-06:00",
+      "to": "2026-12-14T15:00:00-06:00",
+      "title": "Gruppspel, omgång 2",
+      "title_es": "Fase de grupos, fecha 2"
+    },
+    {
+      "day": "2026-12-15",
+      "from": "2026-12-15T08:00:00-06:00",
+      "to": "2026-12-15T15:00:00-06:00",
+      "title": "Gruppspel, omgång 3",
+      "title_es": "Fase de grupos, fecha 3"
+    },
+    {
+      "day": "2026-12-16",
+      "title": "Vilodag",
+      "title_es": "Día libre",
+      "rest": true
+    },
+    {
+      "day": "2026-12-17",
+      "from": "2026-12-17T08:00:00-06:00",
+      "to": "2026-12-17T15:00:00-06:00",
+      "title": "Slutspel",
+      "title_es": "Fase final"
+    },
+    {
+      "day": "2026-12-18",
+      "from": "2026-12-18T08:00:00-06:00",
+      "to": "2026-12-18T15:00:00-06:00",
+      "title": "Slutspel",
+      "title_es": "Fase final"
+    },
+    {
+      "day": "2026-12-19",
+      "from": "2026-12-19T08:00:00-06:00",
+      "title": "Finaler & avslutningsfest",
+      "title_es": "Finales y fiesta de cierre",
+      "note": "Fest 18:00 lokal tid på Proyecto Gol",
+      "note_es": "Fiesta a las 18:00 hora local en Proyecto Gol",
+      "to": "2026-12-19T15:00:00-06:00"
+    }
+  ],
+  "venues": [
+    {
+      "name": "Proyecto Gol",
+      "where": "San Rafael de Alajuela",
+      "note": "Costa Ricas fotbollsförbunds högkvarter och landslagens träningscenter. Huvudarena med sju planer, Pura Vida Fest och läkarkongressen.",
+      "note_es": "Sede de la Federación Costarricense de Fútbol y centro de alto rendimiento de las selecciones. Sede principal con siete canchas, el Pura Vida Fest y el congreso médico."
+    },
+    {
+      "name": "Estadio de Piedades",
+      "where": "Santa Ana",
+      "note": "Morell Cup-matcher. Cirka 15 minuter med gratis buss från Proyecto Gol, avgång var 30:e minut.",
+      "note_es": "Partidos de la Morell Cup. Unos 15 minutos en el bus gratuito desde Proyecto Gol, sale cada 30 minutos."
+    },
+    {
+      "name": "Plaza de Deportes de Río Oro",
+      "where": "Santa Ana",
+      "note": "Morell Cup-matcher. Nästan inga parkeringar, ta Uber eller turneringsbussen.",
+      "note_es": "Partidos de la Morell Cup. Casi no hay estacionamiento: mejor Uber o el bus del torneo."
+    }
+  ],
+  "rules": [
+    {
+      "k": "⏱",
+      "t": "2 × 40 minuter",
+      "t_es": "2 × 40 minutos",
+      "d": "10 minuters halvtidsvila.",
+      "d_es": "10 minutos de descanso."
+    },
+    {
+      "k": "🚩",
+      "t": "Ingen offside",
+      "t_es": "Sin offside",
+      "d": "Offsideregeln används inte alls.",
+      "d_es": "No se cobra fuera de juego."
+    },
+    {
+      "k": "🔁",
+      "t": "Fria byten",
+      "t_es": "Cambios libres",
+      "d": "Obegränsade och man får komma tillbaka in.",
+      "d_es": "Ilimitados y se puede volver a entrar."
+    },
+    {
+      "k": "🧦",
+      "t": "Åldern syns på strumporna",
+      "t_es": "La edad se ve en las medias",
+      "d": "Minst två utespelare över 35 och två över 40 på planen hela tiden. Under 35: båda strumporna i bortafärg. 35–39: en av varje. 40+: båda i hemmafärg. Saknas någon blir det ett mål till motståndarna.",
+      "d_es": "Siempre al menos dos jugadores de campo mayores de 35 y dos mayores de 40. Menores de 35: las dos medias del color visitante. 35–39: una de cada. 40+: las dos del color local. Si falta alguno, gol para el rival."
+    },
+    {
+      "k": "⚖️",
+      "t": "Lika i gruppen",
+      "t_es": "Empate en el grupo",
+      "d": "Inbördes möte, sedan målskillnad, sedan gjorda mål.",
+      "d_es": "Primero el resultado entre ambos, después diferencia de goles y goles a favor."
+    },
+    {
+      "k": "🎯",
+      "t": "Straffar direkt",
+      "t_es": "Penales directo",
+      "d": "Ingen förlängning i slutspelet. Gula kort nollställs inför semifinalen.",
+      "d_es": "No hay alargue en la fase final. Las amarillas se borran antes de la semifinal."
+    },
+    {
+      "k": "🩺",
+      "t": "Medicinsk dopningskontroll",
+      "t_es": "Antidoping médico",
+      "d": "Utvalda spelare gör ett digitalt quiz med tio frågor om medicin, kirurgi och gynekologi, plus lite sjukhushumor, för att bevisa att de är läkare.",
+      "d_es": "Jugadores elegidos al azar hacen un quiz digital de diez preguntas de medicina, cirugía y ginecología, con algo de humor de hospital, para probar que son médicos."
+    }
+  ],
+  "facts": [
+    {
+      "t": "Startade 1995 i Barcelona",
+      "t_es": "Nació en 1995 en Barcelona",
+      "d": "Lungläkaren Ferran Morell grundade läkarlaget Galens 1973 och arrangerade det första läkar-VM 1995. Hans motto: ”Den du spelar fotboll med blir din vän för livet.”",
+      "d_es": "El neumólogo Ferran Morell fundó el equipo de médicos Galens en 1973 y organizó el primer Mundial de Médicos en 1995. Su lema: “Cuando jugás al fútbol con alguien, ganás un amigo para toda la vida.”"
+    },
+    {
+      "t": "Fyra cuper, 68 lag",
+      "t_es": "Cuatro copas, 68 equipos",
+      "d": "Morell Cup (öppen, herrar 25+), Vogel Cup (45+), Carlito Cup (60+) och Women’s Cup. Läkare från 27 länder.",
+      "d_es": "Morell Cup (libre, hombres 25+), Vogel Cup (45+), Carlito Cup (60+) y Women’s Cup. Médicos de 27 países."
+    },
+    {
+      "t": "Irland är regerande mästare",
+      "t_es": "Irlanda es el campeón vigente",
+      "d": "Irland vann Morell Cup 2023 med sex raka segrar, bland annat mot Brasilien och Spanien, och slog Storbritannien i finalen.",
+      "d_es": "Irlanda ganó la Morell Cup 2023 con seis victorias seguidas, entre ellas a Brasil y España, y le ganó la final a Gran Bretaña."
+    },
+    {
+      "t": "Sverige har tagit brons",
+      "t_es": "Suecia ya ganó bronce",
+      "d": "I sitt första läkar-VM, i Mainz, tog Sverige brons efter 1–0 mot Ungern.",
+      "d_es": "En su primer Mundial de Médicos, en Maguncia, Suecia se llevó el bronce tras ganarle 1–0 a Hungría."
+    }
+  ],
+  "sources": [
+    {
+      "name": "wmfc2026.com",
+      "url": "https://wmfc2026.com/news"
+    },
+    {
+      "name": "Läkartidningen",
+      "url": "https://lakartidningen.se/okategoriserat/sverige-tog-vm-brons-i-fotboll/"
+    },
+    {
+      "name": "Medical Independent",
+      "url": "https://www.medicalindependent.ie/2023/08/13/ireland-wins-medical-world-cup/"
     }
   ]
 }
