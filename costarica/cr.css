@@ -176,3 +176,6 @@ details.cr-others[open] > summary { margin-bottom: 14px; }
 .cr-press a { display: block; color: var(--ink); text-decoration: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-soft); line-height: 1.4; transition: border-color .15s; }
 .cr-press a:hover { border-color: var(--line-strong); }
 .cr-press span { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--cr-sun, #e8b84a); margin-bottom: 2px; }
+@media (max-width: 560px) {
+  .cr-stats { display: grid; grid-template-columns: 1fr 1fr; }
+}

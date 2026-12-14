@@ -380,6 +380,14 @@
   }
   setInterval(tick, 1000);
 
+  /* Toppmenyn får mörk, suddig bakgrund när man scrollat (samma som VM-sidan), så att text inte lyser igenom. */
+  (function () {
+    var hdr = document.querySelector(".hero-header");
+    if (!hdr) return;
+    function onScroll() { hdr.classList.toggle("is-scrolled", window.scrollY > 8); }
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  })();
+
   render();
   /* ---------- Live-data från turneringens officiella sida (wmfc2026.com) ----------
      Två öppna flöden: schemat (tider, planer) och resultaten (mål, kort). Läses direkt i
