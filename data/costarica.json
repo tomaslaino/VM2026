@@ -1,5 +1,5 @@
 {
-  "_readme": "Data för gravergrav.se/costarica. Fält med _es är spanska (rioplatensiska) versionen; saknas den visas svenskan. Matcher: date = ISO med tidszon (Costa Rica = -06:00), hs/as = mål (null = ej spelad), tomas/tomas_es = rad om Tomas insats. Tabellerna räknas ut automatiskt.",
+  "_readme": "Data för gravergrav.se/costarica. Fält med _es är spanska (rioplatensiska) versionen; saknas den visas svenskan. Matcher: date = ISO med tidszon (Costa Rica = -06:00), hs/as = mål (null = ej spelad), tomas/tomas_es = rad om Tomas insats. Tabellerna räknas ut automatiskt. Feed: ett inlägg med \"match\": \"CHI-SWE\" (lagkoder i bokstavsordning) ersätter det automatiska matchinlägget för den matchen.",
   "tournament": {
     "name": "World Medical Football Championships",
     "edition": "WMFC Costa Rica 2026",
@@ -364,7 +364,8 @@
       "title_es": "Arranque soñado: Chile 0–3 Suecia",
       "text": "Mohammed Riad Harwill gjorde 1–0 redan efter en minut och 2–0 i den 16:e. Chile fick ett rött kort i den 13:e minuten, och O. Alvarado satte 3–0 i andra halvlek. Sverige delar ledningen i grupp D med Brasilien, som slog Ukraina med 3–0. Idag kl. 20:00 svensk tid: Ukraina–Sverige. Tomas själv sammanfattade det med en tumme upp och tre ord: ”Brände ett friläge.”",
       "text_es": "Mohammed Riad Harwill abrió el marcador al minuto y puso el 2–0 a los 16. Chile se quedó con diez por una roja al 13, y O. Alvarado hizo el 3–0 en el segundo tiempo. Suecia comparte la punta del grupo D con Brasil, que le ganó 3–0 a Ucrania. Hoy a las 16:00 de Uruguay: Ucrania–Suecia. Tomas lo resumió con un pulgar arriba y una confesión: “Me comí un mano a mano.”",
-      "image": "tomas-chile.jpg"
+      "image": "tomas-chile.jpg",
+      "match": "CHI-SWE"
     },
     {
       "date": "2026-12-12T18:00:00-06:00",

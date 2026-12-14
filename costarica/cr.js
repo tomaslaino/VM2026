@@ -194,13 +194,66 @@
   }
 
   /* ---------- Flöde ---------- */
+  /* ---------- Automatiska matchinlägg för Sveriges matcher ----------
+     Skapas ur den officiella datan när en svensk match är rapporterad. Ett handskrivet
+     inlägg med samma "match"-nyckel (t.ex. "CHI-SWE") ersätter det automatiska. */
+  function pairKey(a, b) { return [a, b].sort().join("-"); }
+  function scorersTxt(m, code) {
+    var by = {}, order = [];
+    (m.events || []).forEach(function (e) {
+      var own = e.type === "own_goal";
+      var forTeam = own ? (e.team === m.home ? m.away : m.home) : e.team;
+      if ((e.type !== "goal" && !own) || forTeam !== code) return;
+      var name = e.player + (own ? (lang === "es" ? " (en contra)" : " (självmål)") : "");
+      if (!by[name]) { by[name] = []; order.push(name); }
+      by[name].push(e.min + "'");
+    });
+    return order.map(function (n) { return n + " (" + by[n].join(", ") + ")"; }).join(", ");
+  }
+  function autoPosts() {
+    var me = D.player.team, es = lang === "es";
+    var manual = {};
+    (D.feed || []).forEach(function (f) { if (f.match) manual[f.match] = true; });
+    var mine = D.matches.filter(function (m) { return isSwe(m) && played(m); })
+      .sort(function (a, b) { return new Date(a.date || a.day) - new Date(b.date || b.day); });
+    var latest = mine.length ? mine[mine.length - 1] : null;
+    return mine.filter(function (m) { return !manual[pairKey(m.home, m.away)]; }).map(function (m) {
+      var opp = m.home === me ? m.away : m.home;
+      var gs = m.home === me ? m.hs : m.as, ga = m.home === me ? m.as : m.hs;
+      var score = tname(m.home) + "–" + tname(m.away) + " " + m.hs + "–" + m.as;
+      var title = gs > ga ? (es ? "Victoria ante " : "Seger mot ") : gs < ga ? (es ? "Derrota ante " : "Förlust mot ") : (es ? "Empate con " : "Oavgjort mot ");
+      title += tname(opp) + ": " + gs + "–" + ga;
+      var parts = [];
+      var sw = scorersTxt(m, me), op = scorersTxt(m, opp);
+      parts.push(score + ".");
+      if (sw) parts.push((es ? "Goles de Suecia: " : "Sveriges mål: ") + sw + ".");
+      if (op) parts.push((es ? "Goles de " : "Mål för ") + tname(opp) + ": " + op + ".");
+      var reds = (m.events || []).filter(function (e) { return e.type === "red"; });
+      reds.forEach(function (e) { parts.push((es ? "Roja para " : "Rött kort för ") + e.player + " (" + tname(e.team) + ", " + e.min + "')."); });
+      if (m.group && m === latest) {
+        var rows = standings(m.group), pos = 0, pts = 0;
+        rows.forEach(function (r, i) { if (r.c === me) { pos = i + 1; pts = r.p; } });
+        var ord = es ? ["primera", "segunda", "tercera", "cuarta"][pos - 1] : pos + (pos <= 2 ? ":a" : ":e");
+        parts.push(es ? "Suecia tiene " + pts + " puntos y está " + ord + " en el grupo " + m.group + "." :
+          "Sverige har " + pts + " poäng och ligger " + ord + " i grupp " + m.group + ".");
+        var nm = nextMatch();
+        if (nm) {
+          var o2 = nm.home === me ? nm.away : nm.home;
+          parts.push((es ? "Próximo: " : "Nästa: ") + tname(nm.home) + "–" + tname(nm.away) + ", " + whenTxt(nm) + ".");
+        }
+      }
+      var t = m.date ? new Date(new Date(m.date).getTime() + 100 * 60000).toISOString() : m.day + "T18:00:00-06:00";
+      return { date: t, title: title, text: parts.join(" "), auto: true };
+    });
+  }
+
   function feedHtml() {
-    var items = (D.feed || []).slice().sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+    var items = (D.feed || []).concat(autoPosts()).sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
     if (!items.length) return '<p class="cr-muted">' + T().noNews + "</p>";
     return '<ol class="cr-feed">' + items.map(function (p) {
       var title = loc(p, "title"), text = loc(p, "text");
       return '<li class="cr-post"><time>' + esc(fmtDate(p.date, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })) + "</time>" +
-        "<h3>" + esc(title) + "</h3>" + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : "") +
+        "<h3>" + esc(title) + (p.auto ? ' <span class="cr-auto">' + (lang === "es" ? "automático" : "automatiskt") + "</span>" : "") + "</h3>" + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : "") +
         (text ? "<p>" + esc(text) + "</p>" : "") + "</li>";
     }).join("") + "</ol>";
   }

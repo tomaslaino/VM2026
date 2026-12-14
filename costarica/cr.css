@@ -165,3 +165,4 @@ details.cr-others[open] > summary { margin-bottom: 14px; }
 .cr-events .home { text-align: right; }
 .cr-events .ev { display: block; line-height: 1.6; }
 .cr-live { color: var(--cr-green, #2db87a); }
+.cr-auto { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; vertical-align: 3px; margin-left: 6px; }
