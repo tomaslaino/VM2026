@@ -159,3 +159,9 @@ details.cr-others[open] > summary::after { content: "–"; }
 details.cr-others[open] > summary { margin-bottom: 14px; }
 .cr-src { margin: 16px 2px 0; font-size: 12px; color: var(--ink-soft); }
 .cr-src a { color: var(--ink-soft); }
+
+/* Målskyttar/kort under resultatet */
+.cr-events { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 40px; margin-top: 8px; font-size: 12px; color: var(--ink-soft); }
+.cr-events .home { text-align: right; }
+.cr-events .ev { display: block; line-height: 1.6; }
+.cr-live { color: var(--cr-green, #2db87a); }

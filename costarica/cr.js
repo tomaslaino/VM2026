@@ -16,7 +16,7 @@
       brandSub: "Costa Rica 2026",
       lead: function (n) { return n + " och Sveriges läkarlandslag i VM för läkare. San José, Costa Rica, 12–19 december."; },
       next: "Nästa match", noSchedule: "Sveriges matchtider är inte publicerade. Gruppspelet pågår 15–22 svensk tid den 13–15 december.",
-      schedTitle: "Veckan", rulesTitle: "Så funkar Morell Cup", venuesTitle: "Arenorna", factsTitle: "Bra att veta", srcLbl: "Källor", today: "Idag", rest: "Vilodag", localNote: "Tider i svensk tid. Costa Rica ligger 7 timmar efter.", showOthers: "Visa övriga grupper",
+      schedTitle: "Veckan", liveLbl: "Resultat hämtas automatiskt från turneringen · senast", rulesTitle: "Så funkar Morell Cup", venuesTitle: "Arenorna", factsTitle: "Bra att veta", srcLbl: "Källor", today: "Idag", rest: "Vilodag", localNote: "Tider i svensk tid. Costa Rica ligger 7 timmar efter.", showOthers: "Visa övriga grupper",
       live: "Pågår nu (eller borde göra det)", tbd: "Tid ej klar",
       sweMatches: "Sveriges matcher", group: "Grupp", others: "Övriga grupper · Morell Cup",
       news: "Senaste nytt", noNews: "Inga uppdateringar än.",
@@ -32,7 +32,7 @@
       brandSub: "Costa Rica 2026",
       lead: function (n) { return n + " y la selección sueca de médicos en el Mundial de Fútbol Médico. San José, Costa Rica, del 12 al 19 de diciembre."; },
       next: "Próximo partido", noSchedule: "Los horarios de Suecia no están publicados. La fase de grupos se juega de 11 a 18 (hora de Uruguay) del 13 al 15 de diciembre.",
-      schedTitle: "La semana", rulesTitle: "Cómo es la Morell Cup", venuesTitle: "Las canchas", factsTitle: "Para saber", srcLbl: "Fuentes", today: "Hoy", rest: "Día libre", localNote: "Horarios en hora de Uruguay. Costa Rica está 3 horas atrás.", showOthers: "Ver los otros grupos",
+      schedTitle: "La semana", liveLbl: "Resultados automáticos del torneo · última vez", rulesTitle: "Cómo es la Morell Cup", venuesTitle: "Las canchas", factsTitle: "Para saber", srcLbl: "Fuentes", today: "Hoy", rest: "Día libre", localNote: "Horarios en hora de Uruguay. Costa Rica está 3 horas atrás.", showOthers: "Ver los otros grupos",
       live: "Se está jugando (o debería)", tbd: "Horario a confirmar",
       sweMatches: "Partidos de Suecia", group: "Grupo", others: "Los otros grupos · Morell Cup",
       news: "Últimas novedades", noNews: "Todavía no hay novedades.",
@@ -143,11 +143,30 @@
       outcome = swe > opp ? "win" : swe < opp ? "loss" : "draw";
     }
     var tt = loc(m, "tomas");
-    var t = tt ? '<div class="cr-tomas">' + esc(tt) + "</div>" : "";
+    var t = eventsHtml(m) + (tt ? '<div class="cr-tomas">' + esc(tt) + "</div>" : "");
     return '<li class="cr-match ' + (outcome ? "is-" + outcome : "") + (done ? " is-done" : "") + '">' +
       '<div class="cr-when">' + esc(whenTxt(m)) + (m.venue ? " · " + esc(loc(m, "venue")) : "") + "</div>" +
       '<div class="cr-line"><span class="side home">' + esc(tname(m.home)) + flag(m.home) + "</span>" + res +
       '<span class="side away">' + flag(m.away) + esc(tname(m.away)) + "</span></div>" + t + "</li>";
+  }
+
+  /* Målskyttar och kort ur den officiella datan, per lag. */
+  function eventsHtml(m) {
+    if (!m.events || !m.events.length) return "";
+    function side(code) {
+      var byPlayer = {}, order = [];
+      m.events.filter(function (e) { return e.team === code; }).forEach(function (e) {
+        var key = e.type + "|" + e.player;
+        if (!byPlayer[key]) { byPlayer[key] = { type: e.type, player: e.player, mins: [] }; order.push(key); }
+        byPlayer[key].mins.push(e.min + "'");
+      });
+      return order.map(function (k) {
+        var x = byPlayer[k];
+        var ic = x.type === "goal" ? "⚽" : x.type === "own_goal" ? "⚽ (s.m.)" : x.type === "red" ? "🟥" : "🟨";
+        return '<span class="ev ev-' + x.type + '">' + ic + " " + esc(x.player) + " " + x.mins.join(", ") + "</span>";
+      }).join("");
+    }
+    return '<div class="cr-events"><div class="home">' + side(m.home) + '</div><div class="away">' + side(m.away) + "</div></div>";
   }
 
   function nextMatch() {
@@ -219,7 +238,8 @@
     }).join("") + "</div>";
   }
   function sourcesHtml() {
-    return '<p class="cr-src">' + T().srcLbl + ": " + (D.sources || []).map(function (s) {
+    var live = lastLive ? '<span class="cr-live">' + T().liveLbl + " " + fmtDate(lastLive, { hour: "2-digit", minute: "2-digit" }) + "</span> · " : "";
+    return '<p class="cr-src">' + live + T().srcLbl + ": " + (D.sources || []).map(function (s) {
       return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>";
     }).join(" · ") + "</p>";
   }
@@ -265,8 +285,80 @@
   setInterval(tick, 1000);
 
   render();
+  /* ---------- Live-data från turneringens officiella sida (wmfc2026.com) ----------
+     Två öppna flöden: schemat (tider, planer) och resultaten (mål, kort). Läses direkt i
+     webbläsaren varje minut. Den statiska data/costarica.json är reserv om flödena är nere. */
+  var FEED_SCHEDULE = "https://admin.wmfc2026.com/flows/trigger/b4b61e91-a4b0-4c62-bd44-3e622cbdb52a";
+  var FEED_RESULTS = "https://admin.wmfc2026.com/flows/trigger/c03d9d5c-7e14-4573-ab45-c8cfe623b8d3";
+  var CUP = "Morell Cup";
+  var NAME2CODE = {
+    "costa rica": "CRC", "hungria": "HUN", "estados unidos": "USA", "usa": "USA", "nueva zelanda": "NZL", "new zealand": "NZL",
+    "great britain": "GBR", "cataluna": "CAT", "catalonia": "CAT", "panama": "PAN", "canada": "CAN",
+    "irlanda": "IRL", "ireland": "IRL", "australia": "AUS", "portugal": "POR", "colombia a": "COA",
+    "brasil": "BRA", "brazil": "BRA", "ucrania": "UKR", "ukrania": "UKR", "ukraine": "UKR", "chile": "CHI", "sweden": "SWE", "suecia": "SWE",
+    "republica czech": "CZE", "republica checa": "CZE", "czech republic": "CZE", "venezuela": "VEN", "espana": "ESP", "spain": "ESP", "ecuador": "ECU",
+    "alemania": "GER", "germany": "GER", "mexico a": "MEX", "mexico": "MEX", "polonia": "POL", "poland": "POL", "colombia b": "COB"
+  };
+  function norm(x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim(); }
+  function codeOf(t) { return NAME2CODE[norm(t && t.name)] || null; }
+  function grp(stage) { var m = /grupo\s+([a-f])/i.exec(stage || ""); return m ? m[1].toUpperCase() : null; }
+  var lastLive = null;
+
+  function mergeLive(sched, res) {
+    var base = D.base;
+    var extras = {};
+    base.matches.forEach(function (m) { extras[[m.home, m.away].sort().join("-")] = m; });
+    var evByReport = {};
+    (res.eventos || []).concat(res.eventos_extra || []).forEach(function (e) {
+      (evByReport[e.report_id] = evByReport[e.report_id] || []).push(e);
+    });
+    var out = {};
+    (sched.partidos || []).filter(function (p) { return p.cup === CUP; }).forEach(function (p) {
+      var h = codeOf(p.a), a = codeOf(p.b); if (!h || !a) return;
+      out[[h, a].sort().join("-") + "|" + p.date] = {
+        group: grp(p.group), stage: p.group, home: h, away: a,
+        date: p.date + "T" + (p.time.length === 4 ? "0" + p.time : p.time) + ":00-06:00",
+        venue: "Proyecto Gol, plan " + p.pitch, venue_es: "Proyecto Gol, cancha " + p.pitch, hs: null, as: null
+      };
+    });
+    (res.partidos || []).filter(function (p) { return p.category === CUP; }).forEach(function (p) {
+      var h = codeOf(p.a), a = codeOf(p.b); if (!h || !a) return;
+      var k = [h, a].sort().join("-") + "|" + p.date;
+      var m = out[k] || { group: grp(p.stage), stage: p.stage, home: h, away: a, day: p.date, date: null };
+      m.home = h; m.away = a;
+      if (p.jugado) { m.hs = p.ga; m.as = p.gb; }
+      var ids = {}; ids[p.a.id] = h; ids[p.b.id] = a;
+      m.events = (evByReport[p.id] || []).map(function (e) {
+        var team = ids[e.team_id] || null;
+        return { type: e.tipo, min: e.minuto, player: e.player, team: team };
+      }).filter(function (e) { return e.team; }).sort(function (x, y) { return x.min - y.min; });
+      out[k] = m;
+    });
+    var list = Object.keys(out).map(function (k) { return out[k]; });
+    // Behåll våra egna rader (Tomas-kommentarer) och matcher som flödena ännu inte har.
+    var seen = {};
+    list.forEach(function (m) {
+      var key = [m.home, m.away].sort().join("-"); seen[key] = true;
+      var x = extras[key];
+      if (x) { ["tomas", "tomas_es"].forEach(function (f) { if (x[f]) m[f] = x[f]; }); if (!m.date && x.date) m.date = x.date; }
+    });
+    base.matches.forEach(function (m) { if (!seen[[m.home, m.away].sort().join("-")]) list.push(m); });
+    D.matches = list;
+    lastLive = res.generado || sched.generado || new Date().toISOString();
+  }
+
+  function getJSON(u) {
+    return fetch(u, { cache: "no-store", credentials: "omit" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function pollLive() {
+    if (!D) return;
+    Promise.all([getJSON(FEED_SCHEDULE), getJSON(FEED_RESULTS)])
+      .then(function (x) { mergeLive(x[0], x[1]); render(); })
+      .catch(function () { /* behåll senast kända data */ });
+  }
+
   fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { D = d; render(); })
+    .then(function (d) { D = d; D.base = JSON.parse(JSON.stringify(d)); render(); pollLive(); setInterval(pollLive, 60000); })
     .catch(function () { view.innerHTML = '<p class="cr-loading">' + esc(T().loadErr) + "</p>"; });
 })();
