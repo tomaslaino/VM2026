@@ -182,50 +182,52 @@
     {
       "id": "D1",
       "group": "D",
-      "home": "SWE",
-      "away": "BRA",
-      "date": null,
+      "home": "CHI",
+      "away": "SWE",
+      "date": "2026-12-13T13:00:00-06:00",
       "venue": null,
-      "hs": null,
-      "as": null,
-      "tomas": null
+      "hs": 0,
+      "as": 3,
+      "tomas": "Mål: M. Riad Harwill (1', 16'), O. Alvarado (50'). Chile fick rött kort i 13:e minuten.",
+      "tomas_es": "Goles: M. Riad Harwill (1', 16'), O. Alvarado (50'). Chile se quedó con diez por roja al minuto 13."
     },
     {
       "id": "D2",
-      "group": "D",
-      "home": "SWE",
-      "away": "UKR",
-      "date": null,
-      "venue": null,
-      "hs": null,
-      "as": null,
-      "tomas": null
-    },
-    {
-      "id": "D3",
-      "group": "D",
-      "home": "SWE",
-      "away": "CHI",
-      "date": "2026-12-13T13:00:00-06:00",
-      "venue": null,
-      "hs": null,
-      "as": null,
-      "tomas": null
-    },
-    {
-      "id": "D4",
       "group": "D",
       "home": "BRA",
       "away": "UKR",
       "date": null,
       "venue": null,
+      "hs": 3,
+      "as": 0,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "D3",
+      "group": "D",
+      "home": "BRA",
+      "away": "CHI",
+      "date": "2026-12-14T11:20:00-06:00",
+      "venue": "Proyecto Gol, plan 8",
       "hs": null,
-      "as": null
+      "as": null,
+      "venue_es": "Proyecto Gol, cancha 8"
+    },
+    {
+      "id": "D4",
+      "group": "D",
+      "home": "UKR",
+      "away": "SWE",
+      "date": "2026-12-14T13:00:00-06:00",
+      "venue": "Proyecto Gol, plan 8",
+      "hs": null,
+      "as": null,
+      "venue_es": "Proyecto Gol, cancha 8"
     },
     {
       "id": "D5",
       "group": "D",
-      "home": "CHI",
+      "home": "SWE",
       "away": "BRA",
       "date": null,
       "venue": null,
@@ -241,15 +243,125 @@
       "venue": null,
       "hs": null,
       "as": null
+    },
+    {
+      "id": "A1",
+      "group": "A",
+      "home": "CRC",
+      "away": "HUN",
+      "date": null,
+      "venue": null,
+      "hs": 1,
+      "as": 2,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "A2",
+      "group": "A",
+      "home": "USA",
+      "away": "NZL",
+      "date": null,
+      "venue": null,
+      "hs": 5,
+      "as": 0,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "B3",
+      "group": "B",
+      "home": "GBR",
+      "away": "CAT",
+      "date": null,
+      "venue": null,
+      "hs": 3,
+      "as": 0,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "B4",
+      "group": "B",
+      "home": "PAN",
+      "away": "CAN",
+      "date": null,
+      "venue": null,
+      "hs": 1,
+      "as": 0,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "C5",
+      "group": "C",
+      "home": "IRL",
+      "away": "AUS",
+      "date": null,
+      "venue": null,
+      "hs": 1,
+      "as": 1,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "C6",
+      "group": "C",
+      "home": "COA",
+      "away": "POR",
+      "date": null,
+      "venue": null,
+      "hs": 1,
+      "as": 2,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "E7",
+      "group": "E",
+      "home": "CZE",
+      "away": "VEN",
+      "date": null,
+      "venue": null,
+      "hs": 3,
+      "as": 2,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "E8",
+      "group": "E",
+      "home": "ESP",
+      "away": "ECU",
+      "date": null,
+      "venue": null,
+      "hs": 2,
+      "as": 1,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "F9",
+      "group": "F",
+      "home": "GER",
+      "away": "MEX",
+      "date": null,
+      "venue": null,
+      "hs": 3,
+      "as": 0,
+      "day": "2026-12-13"
+    },
+    {
+      "id": "F10",
+      "group": "F",
+      "home": "COB",
+      "away": "POL",
+      "date": null,
+      "venue": null,
+      "hs": 1,
+      "as": 2,
+      "day": "2026-12-13"
     }
   ],
   "feed": [
     {
-      "date": "2026-12-13T07:00:00-06:00",
-      "title": "Avspark i dag – gruppspelet startar 15:00 svensk tid",
-      "title_es": "Hoy arranca – la fase de grupos empieza a las 11:00 de Uruguay",
-      "text": "Matcherna spelas mellan 08:00 och 15:00 lokal tid, alltså 15:00–22:00 hemma i Sverige. Sveriges tider har inte publicerats offentligt, så de läggs in här så fort vi får dem.",
-      "text_es": "Los partidos se juegan de 8:00 a 15:00 hora local, o sea de 11:00 a 18:00 en Uruguay. Los horarios de Suecia no se publicaron, así que los subimos apenas los tengamos.",
+      "date": "2026-12-13T15:00:00-06:00",
+      "title": "Drömstart: Chile–Sverige 0–3",
+      "title_es": "Arranque soñado: Chile 0–3 Suecia",
+      "text": "Mohammed Riad Harwill gjorde 1–0 redan efter en minut och 2–0 i den 16:e. Chile fick ett rött kort i den 13:e minuten, och O. Alvarado satte 3–0 i andra halvlek. Sverige delar ledningen i grupp D med Brasilien, som slog Ukraina med 3–0. Idag kl. 20:00 svensk tid: Ukraina–Sverige.",
+      "text_es": "Mohammed Riad Harwill abrió el marcador al minuto y puso el 2–0 a los 16. Chile se quedó con diez por una roja al 13, y O. Alvarado hizo el 3–0 en el segundo tiempo. Suecia comparte la punta del grupo D con Brasil, que le ganó 3–0 a Ucrania. Hoy a las 16:00 de Uruguay: Ucrania–Suecia.",
       "image": null
     },
     {
@@ -418,6 +530,10 @@
     }
   ],
   "sources": [
+    {
+      "name": "Officiella resultat (wmfc2026.com)",
+      "url": "https://wmfc2026.com/resultados"
+    },
     {
       "name": "wmfc2026.com",
       "url": "https://wmfc2026.com/news"

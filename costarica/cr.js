@@ -73,7 +73,7 @@
     return new Date(iso).toLocaleString(T().locale, Object.assign({ timeZone: T().tz }, opts));
   }
   function whenTxt(m) {
-    if (!m.date) return T().tbd;
+    if (!m.date) return m.day ? new Date(m.day + "T12:00:00-06:00").toLocaleDateString(T().locale, { weekday: "short", day: "numeric", month: "short", timeZone: "America/Costa_Rica" }) : T().tbd;
     return fmtDate(m.date, { weekday: "short", day: "numeric", month: "short" }) + " · " +
       fmtDate(m.date, { hour: "2-digit", minute: "2-digit" }) + " " + T().tzLbl;
   }
@@ -145,7 +145,7 @@
     var tt = loc(m, "tomas");
     var t = tt ? '<div class="cr-tomas">' + esc(tt) + "</div>" : "";
     return '<li class="cr-match ' + (outcome ? "is-" + outcome : "") + (done ? " is-done" : "") + '">' +
-      '<div class="cr-when">' + esc(whenTxt(m)) + (m.venue ? " · " + esc(m.venue) : "") + "</div>" +
+      '<div class="cr-when">' + esc(whenTxt(m)) + (m.venue ? " · " + esc(loc(m, "venue")) : "") + "</div>" +
       '<div class="cr-line"><span class="side home">' + esc(tname(m.home)) + flag(m.home) + "</span>" + res +
       '<span class="side away">' + flag(m.away) + esc(tname(m.away)) + "</span></div>" + t + "</li>";
   }
