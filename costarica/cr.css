@@ -166,3 +166,13 @@ details.cr-others[open] > summary { margin-bottom: 14px; }
 .cr-events .ev { display: block; line-height: 1.6; }
 .cr-live { color: var(--cr-green, #2db87a); }
 .cr-auto { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; vertical-align: 3px; margin-left: 6px; }
+
+/* Skytteliga, siffror, press */
+.cr-stats { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -4px 0 14px; font-size: 13px; color: var(--ink-soft); }
+.cr-stats b { font-family: var(--display); font-size: 22px; color: var(--bone); margin-right: 3px; }
+.cr-scorers td.pts { width: 40px; }
+.cr-scorers tr.sep td { padding: 2px; border-bottom: 1px dashed var(--line); }
+.cr-press { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cr-press a { display: block; color: var(--ink); text-decoration: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-soft); line-height: 1.4; transition: border-color .15s; }
+.cr-press a:hover { border-color: var(--line-strong); }
+.cr-press span { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--cr-sun, #e8b84a); margin-bottom: 2px; }

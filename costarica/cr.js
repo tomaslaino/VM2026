@@ -16,7 +16,7 @@
       brandSub: "Costa Rica 2026",
       lead: function (n) { return n + " och Sveriges läkarlandslag i VM för läkare. San José, Costa Rica, 12–19 december."; },
       next: "Nästa match", noSchedule: "Sveriges matchtider är inte publicerade. Gruppspelet pågår 15–22 svensk tid den 13–15 december.",
-      schedTitle: "Veckan", liveLbl: "Resultat hämtas automatiskt från turneringen · senast", rulesTitle: "Så funkar Morell Cup", venuesTitle: "Arenorna", factsTitle: "Bra att veta", srcLbl: "Källor", today: "Idag", rest: "Vilodag", localNote: "Tider i svensk tid. Costa Rica ligger 7 timmar efter.", showOthers: "Visa övriga grupper",
+      schedTitle: "Veckan", scorersTitle: "Skytteliga", pressTitle: "I medierna", statM: "matcher", statG: "mål", statPer: "per match", statR: "röda kort", noGoals: "Inga mål rapporterade än.", goalsLbl: "mål", liveLbl: "Resultat hämtas automatiskt från turneringen · senast", rulesTitle: "Så funkar Morell Cup", venuesTitle: "Arenorna", factsTitle: "Bra att veta", srcLbl: "Källor", today: "Idag", rest: "Vilodag", localNote: "Tider i svensk tid. Costa Rica ligger 7 timmar efter.", showOthers: "Visa övriga grupper",
       live: "Pågår nu (eller borde göra det)", tbd: "Tid ej klar",
       sweMatches: "Sveriges matcher", group: "Grupp", others: "Övriga grupper · Morell Cup",
       news: "Senaste nytt", noNews: "Inga uppdateringar än.",
@@ -32,7 +32,7 @@
       brandSub: "Costa Rica 2026",
       lead: function (n) { return n + " y la selección sueca de médicos en el Mundial de Fútbol Médico. San José, Costa Rica, del 12 al 19 de diciembre."; },
       next: "Próximo partido", noSchedule: "Los horarios de Suecia no están publicados. La fase de grupos se juega de 11 a 18 (hora de Uruguay) del 13 al 15 de diciembre.",
-      schedTitle: "La semana", liveLbl: "Resultados automáticos del torneo · última vez", rulesTitle: "Cómo es la Morell Cup", venuesTitle: "Las canchas", factsTitle: "Para saber", srcLbl: "Fuentes", today: "Hoy", rest: "Día libre", localNote: "Horarios en hora de Uruguay. Costa Rica está 3 horas atrás.", showOthers: "Ver los otros grupos",
+      schedTitle: "La semana", scorersTitle: "Goleadores", pressTitle: "En los medios", statM: "partidos", statG: "goles", statPer: "por partido", statR: "rojas", noGoals: "Todavía no hay goles reportados.", goalsLbl: "goles", liveLbl: "Resultados automáticos del torneo · última vez", rulesTitle: "Cómo es la Morell Cup", venuesTitle: "Las canchas", factsTitle: "Para saber", srcLbl: "Fuentes", today: "Hoy", rest: "Día libre", localNote: "Horarios en hora de Uruguay. Costa Rica está 3 horas atrás.", showOthers: "Ver los otros grupos",
       live: "Se está jugando (o debería)", tbd: "Horario a confirmar",
       sweMatches: "Partidos de Suecia", group: "Grupo", others: "Los otros grupos · Morell Cup",
       news: "Últimas novedades", noNews: "Todavía no hay novedades.",
@@ -247,6 +247,47 @@
     });
   }
 
+  /* ---------- Skytteliga + turneringen i siffror (Morell Cup, ur den officiella datan) ---------- */
+  function scorersHtml() {
+    var playedM = D.matches.filter(played);
+    var goals = 0, reds = 0, by = {};
+    playedM.forEach(function (m) {
+      goals += m.hs + m.as;
+      (m.events || []).forEach(function (e) {
+        if (e.type === "red") reds++;
+        if (e.type !== "goal") return;
+        var k = e.player + "|" + e.team;
+        (by[k] = by[k] || { player: e.player, team: e.team, n: 0 }).n++;
+      });
+    });
+    var stats = '<div class="cr-stats"><span><b>' + playedM.length + "</b> " + T().statM + "</span><span><b>" + goals + "</b> " + T().statG +
+      "</span><span><b>" + (playedM.length ? (goals / playedM.length).toFixed(1).replace(".", ",") : "0") + "</b> " + T().statPer +
+      "</span><span><b>" + reds + "</b> " + T().statR + "</span></div>";
+    var list = Object.keys(by).map(function (k) { return by[k]; })
+      .sort(function (a, b) { return b.n - a.n || a.player.localeCompare(b.player); });
+    if (!list.length) return stats + '<p class="cr-muted">' + T().noGoals + "</p>";
+    var cut = list.length > 10 ? list[9].n : 0;
+    var top = list.filter(function (x, i) { return i < 10 || (x.n === cut && i < 15); });
+    var swe = list.filter(function (x) { return x.team === D.player.team && top.indexOf(x) < 0; });
+    var rank = 0, prev = -1;
+    function row(x, i) {
+      if (x.n !== prev) { rank = i + 1; prev = x.n; }
+      return '<tr class="' + (x.team === D.player.team ? "is-me" : "") + '"><td class="pos">' + rank + '</td><td class="tm">' + flag(x.team) +
+        "<span>" + esc(x.player) + '</span></td><td class="pts">' + x.n + "</td></tr>";
+    }
+    var body = top.map(row).join("");
+    if (swe.length) body += '<tr class="sep"><td colspan="3"></td></tr>' + swe.map(function (x) {
+      return '<tr class="is-me"><td class="pos"></td><td class="tm">' + flag(x.team) + "<span>" + esc(x.player) + '</span></td><td class="pts">' + x.n + "</td></tr>";
+    }).join("");
+    return stats + '<table class="cr-table cr-scorers"><tbody>' + body + "</tbody></table>";
+  }
+  function pressHtml() {
+    var items = (D.press || []).slice().sort(function (a, b) { return (a.lang === (lang === "es" ? "es" : "sv") ? 0 : 1) - (b.lang === (lang === "es" ? "es" : "sv") ? 0 : 1); });
+    return '<ul class="cr-press">' + items.map(function (p) {
+      return '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener"><span>' + esc(p.src) + "</span>" + esc(p.title) + "</a></li>";
+    }).join("") + "</ul>";
+  }
+
   function feedHtml() {
     var items = (D.feed || []).concat(autoPosts()).sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
     if (!items.length) return '<p class="cr-muted">' + T().noNews + "</p>";
@@ -315,6 +356,8 @@
         '<section class="cr-card"><h2>' + T().group + " D</h2>" + tableHtml("D", true) + '<p class="cr-muted">' + esc(loc(D.tournament, "format")) + "</p></section>" +
         '<section class="cr-card"><h2>' + T().schedTitle + "</h2>" + scheduleHtml() + "</section>" +
         '<section class="cr-card"><h2>' + T().news + "</h2>" + feedHtml() + "</section>" +
+        '<section class="cr-card"><h2>' + T().scorersTitle + " · Morell Cup</h2>" + scorersHtml() + "</section>" +
+        '<section class="cr-card"><h2>' + T().pressTitle + "</h2>" + pressHtml() + "</section>" +
         '<section class="cr-card cr-span"><h2>' + T().rulesTitle + "</h2>" + rulesHtml() + "</section>" +
         '<section class="cr-card"><h2>' + T().venuesTitle + "</h2>" + venuesHtml() + "</section>" +
         '<section class="cr-card"><h2>' + T().factsTitle + "</h2>" + factsHtml() + "</section>" +
