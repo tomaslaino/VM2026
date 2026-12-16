@@ -208,10 +208,10 @@
       "home": "BRA",
       "away": "CHI",
       "date": "2026-12-14T11:20:00-06:00",
-      "venue": "Proyecto Gol, plan 8",
+      "venue": "Santa Ana, plan 8",
       "hs": 3,
       "as": 0,
-      "venue_es": "Proyecto Gol, cancha 8"
+      "venue_es": "Santa Ana, cancha 8"
     },
     {
       "id": "D4",
@@ -219,10 +219,10 @@
       "home": "UKR",
       "away": "SWE",
       "date": "2026-12-14T13:00:00-06:00",
-      "venue": "Proyecto Gol, plan 8",
+      "venue": "Santa Ana, plan 8",
       "hs": null,
       "as": null,
-      "venue_es": "Proyecto Gol, cancha 8"
+      "venue_es": "Santa Ana, cancha 8"
     },
     {
       "id": "D5",
@@ -358,6 +358,13 @@
     }
   ],
   "feed": [
+    {
+      "date": "2026-12-15T20:30:00-06:00",
+      "title": "Inför Ungern: ett gammalt bronsminne",
+      "title_es": "Antes de Hungría: un viejo recuerdo de bronce",
+      "text": "På torsdag kl. 15:00 svensk tid möter Sverige Ungern i kvartsfinal om plats 9–16, i Santa Ana. Ungern blev tvåa i grupp A med 6 poäng och förlorade bara mot USA (0–1). Lagen har mötts förr: i Sveriges första läkar-VM, i Mainz, vann Sverige bronsmatchen mot Ungern med 1–0. Harwill är avstängd, och han har gjort två av Sveriges fyra mål, däribland turneringens snabbaste efter en minut. Nu behöver någon annan kliva fram. Oavgjort avgörs direkt på straffar.",
+      "text_es": "El jueves a las 11:00 de Uruguay, Suecia enfrenta a Hungría en cuartos por los puestos 9–16, en Santa Ana. Hungría terminó segunda del grupo A con 6 puntos y solo perdió con Estados Unidos (0–1). Ya se cruzaron antes: en el primer Mundial de Médicos de Suecia, en Maguncia, Suecia le ganó el bronce a Hungría 1–0. Harwill está suspendido, y es autor de dos de los cuatro goles suecos, entre ellos el más rápido del torneo, al minuto. Alguien más tiene que aparecer. Si empatan, penales directo."
+    },
     {
       "date": "2026-12-15T19:30:00-06:00",
       "title": "Rättelse: Sverige spelar om plats 9–16",
@@ -534,10 +541,16 @@
       "d_es": "Morell Cup (libre, hombres 25+), Vogel Cup (45+), Carlito Cup (60+) y Women’s Cup. Unos 1.200 médicos de entre 25 y 85 años de 26–27 países, más unos 500 acompañantes."
     },
     {
-      "t": "Irland är regerande mästare",
-      "t_es": "Irlanda es el campeón vigente",
-      "d": "Irland vann Morell Cup 2023 med sex raka segrar, bland annat mot Brasilien och Spanien, och slog Storbritannien i finalen. Storbritannien har gått till final i de fem senaste turneringarna.",
-      "d_es": "Irlanda ganó la Morell Cup 2023 con seis victorias seguidas, entre ellas a Brasil y España, y le ganó la final a Gran Bretaña. Gran Bretaña llegó a la final en los últimos cinco torneos."
+      "t": "Storbritannien är regerande mästare",
+      "t_es": "Gran Bretaña es el campeón vigente",
+      "d": "Förra VM spelades i Dublin i juli 2025. Finalen mot värdlandet Irland slutade 0–0, och Storbritannien vann på straffar. Turneringen innan dess vann Irland, 1–0 mot just Storbritannien i finalen i Wien. I år tog sig Storbritannien genom gruppen utan att släppa in ett enda mål.",
+      "d_es": "El último Mundial se jugó en Dublín en julio de 2025. La final contra el local Irlanda terminó 0–0 y Gran Bretaña ganó por penales. El torneo anterior lo ganó Irlanda, 1–0 justamente ante Gran Bretaña en la final de Viena. Este año Gran Bretaña pasó la fase de grupos sin recibir un solo gol."
+    },
+    {
+      "t": "Ungern – en gammal bekant",
+      "t_es": "Hungría, un viejo conocido",
+      "d": "I sitt allra första läkar-VM, i Mainz, vann Sverige bronsmatchen mot just Ungern med 1–0. Ungerns läkarlandslag vann Medigames i Portugal 2022 (finalseger mot Norge på straffar) och slutade 12:a i VM i Dublin 2025.",
+      "d_es": "En su primer Mundial de Médicos, en Maguncia, Suecia le ganó el bronce justamente a Hungría, 1–0. La selección médica húngara ganó los Medigames de Portugal en 2022 (final ante Noruega por penales) y terminó 12.ª en el Mundial de Dublín 2025."
     },
     {
       "t": "Sverige har tagit både silver och brons",
@@ -599,6 +612,30 @@
       "src": "Diario Extra",
       "title": "Campeonato de Médicos impulsa turismo en Costa Rica",
       "url": "https://www.diarioextra.com/noticia/campeonato-de-medicos-impulsa-turismo-en-costa-rica/",
+      "lang": "es"
+    },
+    {
+      "src": "La Estrella de Panamá",
+      "title": "Panamá compite en el Mundial de Fútbol Médico en Costa Rica y busca ser sede en 2028",
+      "url": "https://www.laestrella.com.pa/deportes/futbol/panama-compite-en-el-mundial-de-futbol-medico-en-costa-rica-y-busca-ser-sede-en-2028-DE27986476",
+      "lang": "es"
+    },
+    {
+      "src": "Mi Diario (Panamá)",
+      "title": "¡Médicos panameños se ponen los tacos! Van al Mundial de Fútbol Médico 2026 y quieren traerlo a casa en el 2028",
+      "url": "https://www.midiario.com/deportivas/medicos-panamenos-se-ponen-los-tacos-van-al-mundial-de-futbol-medico-2026-y-quieren-traerlo-a-casa-en-el-2028/",
+      "lang": "es"
+    },
+    {
+      "src": "Guananoticias",
+      "title": "World Medical Football Championship Costa Rica 2026",
+      "url": "https://guananoticias.com/deportes/world-medical-football-championship-costa-rica-2026/",
+      "lang": "es"
+    },
+    {
+      "src": "Saludiario",
+      "title": "Mundial de Fútbol para Médicos 2026: sede, fechas y más",
+      "url": "https://www.saludiario.com/mundial-de-futbol-para-medicos-2026-sede-fechas-y-paises-participantes/",
       "lang": "es"
     }
   ]

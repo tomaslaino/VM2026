@@ -179,3 +179,48 @@ details.cr-others[open] > summary { margin-bottom: 14px; }
 @media (max-width: 560px) {
   .cr-stats { display: grid; grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- Slutspelsträd ---------- */
+.cr-ko .ko-wrap { display: grid; gap: 14px; }
+.ko-br { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 14px; background: rgba(255,255,255,.02); }
+.ko-br.is-me { border-color: color-mix(in srgb, #f2c230 55%, var(--line)); }
+.ko-br > summary { list-style: none; cursor: pointer; }
+.ko-br > summary::-webkit-details-marker { display: none; }
+.ko-br > summary h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--display); font-size: 18px; letter-spacing: .04em; text-transform: uppercase; color: var(--bone); }
+.ko-br > summary h3::after { content: "+"; margin-left: auto; color: var(--ink-soft); }
+.ko-br[open] > summary h3::after { content: "–"; }
+.ko-tag { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 12px; letter-spacing: 0; text-transform: none; color: #f2c230; }
+.ko-tree { display: grid; grid-template-columns: 1.15fr 1fr .9fr; gap: 14px; margin-top: 12px; overflow-x: auto; }
+.ko-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ko-cells { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 10px; }
+.ko-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
+.ko-col .ko-h { margin-bottom: 2px; }
+.ko-m { border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px; background: var(--card); }
+.ko-m.has-me { border-color: #f2c230; box-shadow: 0 0 0 1px rgba(242,194,48,.25); }
+.ko-m.is-tbd { opacity: .45; }
+.ko-t { display: flex; align-items: center; gap: 7px; padding: 3px 0; font-size: 14px; color: var(--ink-soft); }
+.ko-t span:not(.cr-flag) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ko-t b { font-family: var(--display); font-size: 17px; color: var(--ink-soft); min-width: 14px; text-align: right; }
+.ko-t.is-win, .ko-t.is-win b { color: var(--bone); font-weight: 600; }
+.ko-t.is-me span { color: #f2c230; }
+.ko-when { font-size: 11.5px; color: var(--ink-soft); margin-top: 3px; border-top: 1px dashed var(--line); padding-top: 4px; }
+.ko-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+.cr-stage { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #f2c230; margin-bottom: 2px; }
+
+/* ---------- Turneringen i siffror ---------- */
+.cr-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.cr-nums .num { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.cr-nums .num b { font-family: var(--display); font-size: 30px; line-height: 1.05; color: var(--bone); }
+.cr-nums .num span { font-size: 13px; color: var(--ink); }
+.cr-nums .num small { font-size: 12px; color: var(--ink-soft); }
+.cr-numlines { margin: 14px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
+@media (max-width: 760px) {
+  .cr-nums { grid-template-columns: 1fr 1fr; }
+  .ko-tree { grid-template-columns: 1fr; }
+  .ko-cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ko-col.f .ko-cells { grid-template-columns: 1fr; }
+  .ko-t { font-size: 13px; }
+  .ko-br { padding: 10px 10px 12px; }
+}
+.cr-flag--cat { display: inline-block; background: repeating-linear-gradient(180deg, #fcdd09 0 11.1%, #da121a 11.1% 22.2%); }
+.cr-card, .cr-ko { min-width: 0; }

@@ -24,7 +24,10 @@
       
       foot: "World Medical Football Championships · Morell Cup · San José, Costa Rica, 12–19 december 2026 · Uppdateras för hand",
       loadErr: "Kunde inte ladda datan. Ladda om sidan.",
-      langLbl: "Språk"
+      langLbl: "Språk",
+      koTitle: "Slutspelet · Morell Cup", koMain: "Om titeln", koPlaces: "Plats ", koQF: "Kvartsfinal", koSF: "Semifinal", koF: "Final", koTbd: "Obestämt",
+      koNote: "Bara gruppsegrarna och de två bästa grupptvåorna spelar om titeln. Övriga lag spelar om plats 9–16 och 17–24. Oavgjort avgörs direkt på straffar. Semifinalernas lottning publiceras efter kvartsfinalerna.",
+      koPens: "straffar", numTitle: "Turneringen i siffror"
     },
     es: {
       locale: "es-UY", tz: "America/Montevideo", tzLbl: "hora de Uruguay",
@@ -40,7 +43,10 @@
       
       foot: "World Medical Football Championships · Morell Cup · San José, Costa Rica, 12 al 19 de diciembre de 2026 · Se actualiza a mano",
       loadErr: "No se pudieron cargar los datos. Recargá la página.",
-      langLbl: "Idioma"
+      langLbl: "Idioma",
+      koTitle: "Fase final · Morell Cup", koMain: "Por el título", koPlaces: "Puestos ", koQF: "Cuartos", koSF: "Semifinal", koF: "Final", koTbd: "A definir",
+      koNote: "Solo los ganadores de grupo y los dos mejores segundos juegan por el título. El resto juega por los puestos 9–16 y 17–24. Si empatan, penales directo. Los cruces de semifinales se publican después de los cuartos.",
+      koPens: "penales", numTitle: "El torneo en números"
     }
   };
 
@@ -65,6 +71,7 @@
   function tname(code) { return loc(team(code), "name") || code; }
   function flag(code, cls) {
     var t = team(code);
+    if (code === "CAT") return '<span class="cr-flag cr-flag--cat ' + (cls || "") + '" aria-hidden="true"></span>';
     if (!t.flag) return '<span class="cr-flag cr-flag--txt ' + (cls || "") + '" aria-hidden="true">' + esc(code.slice(0, 2)) + "</span>";
     return '<img class="cr-flag ' + (cls || "") + '" src="https://flagcdn.com/' + t.flag + '.svg" alt="" loading="lazy">';
   }
@@ -145,6 +152,7 @@
     var tt = loc(m, "tomas");
     var t = eventsHtml(m) + (tt ? '<div class="cr-tomas">' + esc(tt) + "</div>" : "");
     return '<li class="cr-match ' + (outcome ? "is-" + outcome : "") + (done ? " is-done" : "") + '">' +
+      (koInfo(m) ? '<div class="cr-stage">' + esc(stageLbl(m)) + "</div>" : "") +
       '<div class="cr-when">' + esc(whenTxt(m)) + (m.venue ? " · " + esc(loc(m, "venue")) : "") + "</div>" +
       '<div class="cr-line"><span class="side home">' + esc(tname(m.home)) + flag(m.home) + "</span>" + res +
       '<span class="side away">' + flag(m.away) + esc(tname(m.away)) + "</span></div>" + t + "</li>";
@@ -222,7 +230,9 @@
       var gs = m.home === me ? m.hs : m.as, ga = m.home === me ? m.as : m.hs;
       var score = tname(m.home) + "–" + tname(m.away) + " " + m.hs + "–" + m.as;
       var title = gs > ga ? (es ? "Victoria ante " : "Seger mot ") : gs < ga ? (es ? "Derrota ante " : "Förlust mot ") : (es ? "Empate con " : "Oavgjort mot ");
+      if (koInfo(m) && gs === ga) title = (es ? "Penales ante " : "Straffar mot ");
       title += tname(opp) + ": " + gs + "–" + ga;
+      if (koInfo(m)) title = stageLbl(m) + ". " + title;
       var parts = [];
       var sw = scorersTxt(m, me), op = scorersTxt(m, opp);
       parts.push(score + ".");
@@ -230,6 +240,10 @@
       if (op) parts.push((es ? "Goles de " : "Mål för ") + tname(opp) + ": " + op + ".");
       var reds = (m.events || []).filter(function (e) { return e.type === "red"; });
       reds.forEach(function (e) { parts.push((es ? "Roja para " : "Rött kort för ") + e.player + " (" + tname(e.team) + ", " + e.min + "')."); });
+      if (!m.group && m === latest) {
+        var nk = nextMatch();
+        if (nk) parts.push((es ? "Próximo: " : "Nästa: ") + tname(nk.home) + "–" + tname(nk.away) + ", " + whenTxt(nk) + ".");
+      }
       if (m.group && m === latest) {
         var rows = standings(m.group), pos = 0, pts = 0;
         rows.forEach(function (r, i) { if (r.c === me) { pos = i + 1; pts = r.p; } });
@@ -280,6 +294,138 @@
       return '<tr class="is-me"><td class="pos"></td><td class="tm">' + flag(x.team) + "<span>" + esc(x.player) + '</span></td><td class="pts">' + x.n + "</td></tr>";
     }).join("");
     return stats + '<table class="cr-table cr-scorers"><tbody>' + body + "</tbody></table>";
+  }
+  /* ---------- Slutspelet ----------
+     Byggs helt ur matchernas "stage"-namn i det officiella schemat, t.ex. "Cuartos de final 1"
+     (om titeln) och "Puestos 9-16 · Cuartos 1". Nya rundor dyker upp av sig själva när
+     arrangören lägger in dem; tills dess visas tomma platser. */
+  function koInfo(m) {
+    var st = String(m.stage || "");
+    if (!st || /grupo/i.test(st)) return null;
+    var pl = /puestos\s*(\d+)\s*-\s*(\d+)/i.exec(st);
+    var rest = st.replace(/puestos\s*\d+\s*-\s*\d+\s*·?\s*/i, "");
+    var round = /cuartos/i.test(rest) ? "qf" : /semi/i.test(rest) ? "sf" : /final/i.test(rest) ? "f" : "x";
+    var num = /(\d+)\s*$/.exec(rest);
+    return { key: pl ? pl[1] + "-" + pl[2] : "1-8", lo: pl ? +pl[1] : 1, hi: pl ? +pl[2] : 8, round: round, idx: num ? +num[1] : 0, label: rest };
+  }
+  function stageLbl(m) {
+    var k = koInfo(m); if (!k) return "";
+    var r = k.round === "qf" ? T().koQF : k.round === "sf" ? T().koSF : k.round === "f" ? T().koF : k.label;
+    return (k.key === "1-8" ? "" : T().koPlaces + k.lo + "–" + k.hi + " · ") + r + (k.idx && k.round !== "f" ? " " + k.idx : "");
+  }
+  function koCell(m) {
+    if (!m) return '<div class="ko-m is-tbd"><div class="ko-t"><span>' + T().koTbd + '</span></div><div class="ko-t"><span>' + T().koTbd + "</span></div></div>";
+    var done = played(m), pens = done && m.hs === m.as;
+    function row(code, g, other) {
+      var win = done && g > other;
+      return '<div class="ko-t' + (win ? " is-win" : "") + (code === D.player.team ? " is-me" : "") + '">' + flag(code) +
+        "<span>" + esc(tname(code)) + "</span><b>" + (done ? g : "") + "</b></div>";
+    }
+    return '<div class="ko-m' + (isSwe(m) ? " has-me" : "") + '">' + row(m.home, m.hs, m.as) + row(m.away, m.as, m.hs) +
+      '<div class="ko-when">' + (pens ? T().koPens + " · " : "") + esc(done ? fmtDate(m.date || m.day, { weekday: "short", day: "numeric", month: "short" }) : whenTxt(m)) +
+      (!done && m.venue ? " · " + esc(loc(m, "venue")) : "") + "</div></div>";
+  }
+  function bracketsHtml() {
+    var by = {};
+    D.matches.forEach(function (m) {
+      var k = koInfo(m); if (!k) return;
+      var b = by[k.key] = by[k.key] || { lo: k.lo, hi: k.hi, qf: [], sf: [], f: [], x: [] };
+      b[k.round].push({ m: m, idx: k.idx });
+    });
+    var keys = Object.keys(by).sort(function (a, b) { return by[a].lo - by[b].lo; });
+    if (!keys.length) return "";
+    function col(list, n, cls, title) {
+      list.sort(function (a, b) { return a.idx - b.idx; });
+      var cells = [];
+      for (var i = 0; i < n; i++) {
+        var hit = list.filter(function (x) { return x.idx === i + 1; })[0] || (list[i] && !list[i].idx ? list[i] : null);
+        cells.push(koCell(hit ? hit.m : null));
+      }
+      return '<div class="ko-col ' + cls + '"><div class="ko-h">' + title + '</div><div class="ko-cells">' + cells.join("") + "</div></div>";
+    }
+    var sweKey = null;
+    keys.forEach(function (k) { ["qf", "sf", "f", "x"].forEach(function (r) { by[k][r].forEach(function (x) { if (isSwe(x.m)) sweKey = k; }); }); });
+    var html = keys.map(function (k) {
+      var b = by[k];
+      var title = k === "1-8" ? T().koMain : T().koPlaces + b.lo + "–" + b.hi;
+      var body;
+      if (b.qf.length) {
+        var q = Math.max(4, b.qf.length);
+        body = '<div class="ko-tree">' + col(b.qf, q, "qf", T().koQF) + col(b.sf, Math.max(q / 2, b.sf.length), "sf", T().koSF) + col(b.f, 1, "f", T().koF) + "</div>";
+      } else {
+        body = '<div class="ko-list">' + b.sf.concat(b.f, b.x).map(function (x) {
+          return '<div class="ko-item"><div class="ko-h">' + esc(stageLbl(x.m)) + "</div>" + koCell(x.m) + "</div>";
+        }).join("") + "</div>";
+      }
+      var open = k === "1-8" || k === sweKey;
+      return '<details class="ko-br' + (k === sweKey ? " is-me" : "") + '"' + (open ? " open" : "") + "><summary><h3>" + esc(title) +
+        (k === sweKey ? ' <span class="ko-tag">' + flag(D.player.team) + esc(tname(D.player.team)) + "</span>" : "") + "</h3></summary>" + body + "</details>";
+    });
+    // Sveriges grupp först efter titelträdet
+    return '<div class="ko-wrap">' + html.join("") + '</div><p class="cr-muted">' + T().koNote + "</p>";
+  }
+
+  /* ---------- Turneringen i siffror (räknas fram ur den officiella datan vid varje uppdatering) ---------- */
+  function numbersHtml() {
+    var es = lang === "es", me = D.player.team;
+    var ms = D.matches.filter(played);
+    if (!ms.length) return "";
+    var goals = 0, draws = 0, zeros = 0, first = 0, second = 0, late = 0, evGoals = 0, yel = 0, red = 0;
+    var tm = {}, hat = [], fastest = null, biggest = null, most = null, latestG = null;
+    function t(c) { return tm[c] = tm[c] || { c: c, gf: 0, ga: 0, n: 0, y: 0, r: 0, cs: 0 }; }
+    ms.forEach(function (m) {
+      var tot = m.hs + m.as; goals += tot;
+      if (m.hs === m.as) draws++;
+      if (!tot) zeros++;
+      var h = t(m.home), a = t(m.away);
+      h.gf += m.hs; h.ga += m.as; h.n++; a.gf += m.as; a.ga += m.hs; a.n++;
+      if (!m.as) h.cs++; if (!m.hs) a.cs++;
+      var diff = Math.abs(m.hs - m.as);
+      if (!biggest || diff > biggest.d || (diff === biggest.d && tot > biggest.tot)) biggest = { m: m, d: diff, tot: tot };
+      if (!most || tot > most.tot) most = { m: m, tot: tot };
+      var per = {};
+      (m.events || []).forEach(function (e) {
+        if (e.type === "yellow") { yel++; if (e.team) t(e.team).y++; }
+        if (e.type === "red") { red++; if (e.team) t(e.team).r++; }
+        if (e.type !== "goal" || !(e.min > 0)) return;
+        evGoals++;
+        if (e.min <= 40) first++; else second++;
+        if (e.min > 70) late++;
+        var k = e.player + "|" + e.team; per[k] = (per[k] || 0) + 1;
+        if (!fastest || e.min < fastest.min) fastest = { min: e.min, list: [e] };
+        else if (e.min === fastest.min) fastest.list.push(e);
+        if (!latestG || e.min > latestG.min) latestG = { min: e.min, e: e };
+      });
+      Object.keys(per).forEach(function (k) { if (per[k] >= 3) { var x = k.split("|"); hat.push({ player: x[0], team: x[1], n: per[k], m: m }); } });
+    });
+    var teams = Object.keys(tm).map(function (k) { return tm[k]; });
+    var att = teams.slice().sort(function (a, b) { return b.gf - a.gf || (b.gf - b.ga) - (a.gf - a.ga); });
+    var def = teams.slice().sort(function (a, b) { return a.ga / a.n - b.ga / b.n || b.n - a.n; });
+    var cards = teams.slice().sort(function (a, b) { return (b.y + 3 * b.r) - (a.y + 3 * a.r); });
+    var sw = tm[me];
+    function score(m) { return tname(m.home) + "–" + tname(m.away) + " " + m.hs + "–" + m.as; }
+    function rankOf(list, c) { var x = tm[c]; return 1 + list.filter(function (y) { return y.gf > x.gf; }).length; }
+    function pct(a, b) { return b ? Math.round(100 * a / b) + " %" : "–"; }
+    var tiles = [];
+    function tile(big, lbl, sub) { tiles.push('<div class="num"><b>' + esc(big) + "</b><span>" + esc(lbl) + "</span>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>"); }
+    tile((goals / ms.length).toFixed(2).replace(".", ","), es ? "goles por partido" : "mål per match", ms.length + (es ? " partidos, " : " matcher, ") + goals + (es ? " goles" : " mål"));
+    if (biggest) tile(biggest.m.hs + "–" + biggest.m.as, es ? "goleada más grande" : "största segern", tname(biggest.m.home) + "–" + tname(biggest.m.away));
+    if (fastest) tile(fastest.min + "'", es ? "gol más rápido" : "snabbaste målet", fastest.list.map(function (e) { return e.player + " (" + tname(e.team) + ")"; }).join(", "));
+    if (att[0]) tile(String(att[0].gf), es ? "goles de " + tname(att[0].c) : "mål av " + tname(att[0].c), es ? "el mejor ataque" : "turneringens bästa anfall");
+    if (def[0]) tile(String(def[0].ga), es ? "goles recibidos, " + tname(def[0].c) : "insläppta mål, " + tname(def[0].c),
+      (es ? "en " + def[0].n + " partidos" : "på " + def[0].n + " matcher") + (def[1] && def[1].ga === def[0].ga ? (es ? ", igual que " : ", samma som ") + tname(def[1].c) : ""));
+    if (evGoals) tile(pct(second, evGoals), es ? "de los goles, en el 2.º tiempo" : "av målen i andra halvlek", (es ? "y " : "och ") + pct(late, evGoals) + (es ? " en los últimos 10 minutos" : " under de sista tio minuterna"));
+    tile(String(draws), es ? "empates" : "oavgjorda", zeros + (es ? " terminaron 0–0" : " slutade 0–0"));
+    tile(yel + " / " + red, es ? "amarillas / rojas" : "gula / röda kort", cards[0] ? (es ? "Más tarjetas: " : "Flest kort: ") + tname(cards[0].c) + " (" + cards[0].y + "+" + cards[0].r + ")" : "");
+    var lines = [];
+    if (hat.length) lines.push((es ? "Hat-tricks: " : "Hattrick: ") + hat.map(function (x) { return x.player + " (" + tname(x.team) + ", " + x.n + (es ? " goles ante " : " mål mot ") + tname(x.m.home === x.team ? x.m.away : x.m.home) + ")"; }).join(", ") + ".");
+    if (most && biggest && most.m !== biggest.m) lines.push((es ? "Partido con más goles: " : "Målrikaste matchen: ") + score(most.m) + ".");
+    if (latestG) lines.push((es ? "Gol más tardío: " : "Senaste målet i en match: ") + latestG.e.player + " (" + tname(latestG.e.team) + "), " + latestG.min + "'.");
+    if (sw) {
+      lines.push(es ? "Suecia: " + sw.gf + " goles a favor y " + sw.ga + " en contra en " + sw.n + " partidos (puesto " + rankOf(att, me) + " de " + teams.length + " en goles hechos), " + sw.y + " amarillas y " + sw.r + " rojas."
+        : "Sverige: " + sw.gf + " gjorda och " + sw.ga + " insläppta mål på " + sw.n + " matcher (plats " + rankOf(att, me) + " av " + teams.length + " i gjorda mål), " + sw.y + " gula och " + sw.r + " röda kort.");
+    }
+    return '<div class="cr-nums">' + tiles.join("") + "</div>" + (lines.length ? '<ul class="cr-numlines">' + lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "");
   }
   function pressHtml() {
     var items = (D.press || []).slice().sort(function (a, b) { return (a.lang === (lang === "es" ? "es" : "sv") ? 0 : 1) - (b.lang === (lang === "es" ? "es" : "sv") ? 0 : 1); });
@@ -350,12 +496,15 @@
       if (!a.date) return 1; if (!b.date) return -1; return new Date(a.date) - new Date(b.date);
     });
     var others = Object.keys(D.groups).filter(function (g) { return g !== "D"; });
+    var ko = bracketsHtml(), nums = numbersHtml();
     view.innerHTML = heroHtml() +
       '<div class="cr-grid">' +
         '<section class="cr-card cr-card--main"><h2>' + T().sweMatches + '</h2><ul class="cr-matches">' + sweMatches.map(matchHtml).join("") + "</ul></section>" +
         '<section class="cr-card"><h2>' + T().group + " D</h2>" + tableHtml("D", true) + '<p class="cr-muted">' + esc(loc(D.tournament, "format")) + "</p></section>" +
-        '<section class="cr-card"><h2>' + T().schedTitle + "</h2>" + scheduleHtml() + "</section>" +
+        (ko ? '<section class="cr-card cr-span cr-ko"><h2>' + T().koTitle + "</h2>" + ko + "</section>" : "") +
         '<section class="cr-card"><h2>' + T().news + "</h2>" + feedHtml() + "</section>" +
+        '<section class="cr-card"><h2>' + T().schedTitle + "</h2>" + scheduleHtml() + "</section>" +
+        (nums ? '<section class="cr-card cr-span"><h2>' + T().numTitle + " · Morell Cup</h2>" + nums + "</section>" : "") +
         '<section class="cr-card"><h2>' + T().scorersTitle + " · Morell Cup</h2>" + scorersHtml() + "</section>" +
         '<section class="cr-card"><h2>' + T().pressTitle + "</h2>" + pressHtml() + "</section>" +
         '<section class="cr-card cr-span"><h2>' + T().rulesTitle + "</h2>" + rulesHtml() + "</section>" +
@@ -395,6 +544,8 @@
   var FEED_SCHEDULE = "https://admin.wmfc2026.com/flows/trigger/b4b61e91-a4b0-4c62-bd44-3e622cbdb52a";
   var FEED_RESULTS = "https://admin.wmfc2026.com/flows/trigger/c03d9d5c-7e14-4573-ab45-c8cfe623b8d3";
   var CUP = "Morell Cup";
+  /* Planerna 8 och 9 ligger i Santa Ana (enligt wmfc2026.com/calendario), övriga på Proyecto Gol. */
+  var SANTA_ANA_PITCHES = [8, 9];
   var NAME2CODE = {
     "costa rica": "CRC", "hungria": "HUN", "estados unidos": "USA", "usa": "USA", "nueva zelanda": "NZL", "new zealand": "NZL",
     "great britain": "GBR", "cataluna": "CAT", "catalonia": "CAT", "panama": "PAN", "canada": "CAN",
@@ -419,16 +570,19 @@
     var out = {};
     (sched.partidos || []).filter(function (p) { return p.cup === CUP; }).forEach(function (p) {
       var h = codeOf(p.a), a = codeOf(p.b); if (!h || !a) return;
+      var st = p.stage || p.group;
+      var sa = SANTA_ANA_PITCHES.indexOf(+p.pitch) >= 0, place = sa ? "Santa Ana" : "Proyecto Gol";
       out[[h, a].sort().join("-") + "|" + p.date] = {
-        group: grp(p.group), stage: p.group, home: h, away: a,
+        group: grp(st), stage: st, home: h, away: a,
         date: p.date + "T" + (p.time.length === 4 ? "0" + p.time : p.time) + ":00-06:00",
-        venue: "Proyecto Gol, plan " + p.pitch, venue_es: "Proyecto Gol, cancha " + p.pitch, hs: null, as: null
+        venue: place + ", plan " + p.pitch, venue_es: place + ", cancha " + p.pitch, hs: null, as: null
       };
     });
     (res.partidos || []).filter(function (p) { return p.category === CUP; }).forEach(function (p) {
       var h = codeOf(p.a), a = codeOf(p.b); if (!h || !a) return;
       var k = [h, a].sort().join("-") + "|" + p.date;
       var m = out[k] || { group: grp(p.stage), stage: p.stage, home: h, away: a, day: p.date, date: null };
+      if (!m.stage) m.stage = p.stage;
       m.home = h; m.away = a;
       if (p.jugado) { m.hs = p.ga; m.as = p.gb; }
       var ids = {}; ids[p.a.id] = h; ids[p.b.id] = a;
