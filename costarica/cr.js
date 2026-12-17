@@ -25,8 +25,11 @@
       foot: "World Medical Football Championships · Morell Cup · San José, Costa Rica, 12–19 december 2026 · Uppdateras för hand",
       loadErr: "Kunde inte ladda datan. Ladda om sidan.",
       langLbl: "Språk",
-      koTitle: "Slutspelet · Morell Cup", koMain: "Om titeln", koPlaces: "Plats ", koQF: "Kvartsfinal", koSF: "Semifinal", koF: "Final", koTbd: "Obestämt",
-      koNote: "Bara gruppsegrarna och de två bästa grupptvåorna spelar om titeln. Övriga lag spelar om plats 9–16 och 17–24. Oavgjort avgörs direkt på straffar. Semifinalernas lottning publiceras efter kvartsfinalerna.",
+      koTitle: "Slutspelet · Morell Cup", koMain: "Om titeln", koPlaces: "Plats ", koQF: "Kvartsfinal", koSF: "Semifinal", koSFm: "Semifinal", koFinals: "Finaler", koF: "Final", koTbd: "Obestämt",
+      koWinQF: function (n) { return "Vinnare kvarts " + n; }, koLoseQF: function (n) { return "Förlorare kvarts " + n; },
+      koWinSF: function (n) { return "Vinnare semi " + n; }, koLoseSF: function (n) { return "Förlorare semi " + n; },
+      koConsol: "Den som förlorar kvartsfinalen spelar vidare om de här platserna.",
+      koNote: "Ingen förlängning: oavgjort avgörs på straffar. Semifinaler och placeringsmatcher fylls i när resultatet är inne. Vinnaren i kvarts 1 möter vinnaren i kvarts 4, kvarts 2 möter kvarts 3.",
       koPens: "straffar", numTitle: "Turneringen i siffror"
     },
     es: {
@@ -44,8 +47,11 @@
       foot: "World Medical Football Championships · Morell Cup · San José, Costa Rica, 12 al 19 de diciembre de 2026 · Se actualiza a mano",
       loadErr: "No se pudieron cargar los datos. Recargá la página.",
       langLbl: "Idioma",
-      koTitle: "Fase final · Morell Cup", koMain: "Por el título", koPlaces: "Puestos ", koQF: "Cuartos", koSF: "Semifinal", koF: "Final", koTbd: "A definir",
-      koNote: "Solo los ganadores de grupo y los dos mejores segundos juegan por el título. El resto juega por los puestos 9–16 y 17–24. Si empatan, penales directo. Los cruces de semifinales se publican después de los cuartos.",
+      koTitle: "Fase final · Morell Cup", koMain: "Por el título", koPlaces: "Puestos ", koQF: "Cuartos de final", koSF: "Semifinales", koSFm: "Semifinal", koFinals: "Finales", koF: "Final", koTbd: "A definir",
+      koWinQF: function (n) { return "Ganador cuartos " + n; }, koLoseQF: function (n) { return "Perdedor cuartos " + n; },
+      koWinSF: function (n) { return "Ganador semi " + n; }, koLoseSF: function (n) { return "Perdedor semi " + n; },
+      koConsol: "Los que pierden en cuartos siguen jugando por estos puestos.",
+      koNote: "Sin alargue: un empate se define por penales. Las semifinales y las finales se llenan a medida que se reportan los resultados. El ganador de cuartos 1 se cruza con el de cuartos 4, y el de cuartos 2 con el de cuartos 3.",
       koPens: "penales", numTitle: "El torneo en números"
     }
   };
@@ -313,55 +319,150 @@
     var r = k.round === "qf" ? T().koQF : k.round === "sf" ? T().koSF : k.round === "f" ? T().koF : k.label;
     return (k.key === "1-8" ? "" : T().koPlaces + k.lo + "–" + k.hi + " · ") + r + (k.idx && k.round !== "f" ? " " + k.idx : "");
   }
-  function koCell(m) {
-    if (!m) return '<div class="ko-m is-tbd"><div class="ko-t"><span>' + T().koTbd + '</span></div><div class="ko-t"><span>' + T().koTbd + "</span></div></div>";
-    var done = played(m), pens = done && m.hs === m.as;
-    function row(code, g, other) {
-      var win = done && g > other;
-      return '<div class="ko-t' + (win ? " is-win" : "") + (code === D.player.team ? " is-me" : "") + '">' + flag(code) +
-        "<span>" + esc(tname(code)) + "</span><b>" + (done ? g : "") + "</b></div>";
+  /* Samma utökade träd som wmfc2026.com/resultados: kvarts 1 möter kvarts 4,
+     kvarts 2 möter kvarts 3, och förlorarna spelar vidare om platserna under. */
+  var KO_DAYS = { qf: "2026-12-17", sf: "2026-12-18", fin: "2026-12-19" };
+  function koDay(key) {
+    return fmtDate(KO_DAYS[key] + "T12:00:00-06:00", { weekday: "short", day: "numeric", month: "short" });
+  }
+  function ordPlace(n) {
+    if (lang === "es") return n + ".º";
+    var x = n % 100;
+    if (x !== 11 && x !== 12 && n % 10 === 1) return n + ":a";
+    if (x !== 12 && n % 10 === 2) return n + ":a";
+    return n + ":e";
+  }
+  function placePair(a) {
+    return ordPlace(a) + (lang === "es" ? " y " : " och ") + ordPlace(a + 1);
+  }
+  function bandOf(stage) {
+    var st = String(stage || "").trim();
+    if (!st || /grupo/i.test(st)) return null;
+    var pl = /^puestos\s+(\d+)\s*-\s*(\d+)/i.exec(st);
+    if (!pl) return { ini: 1, fin: 8, rr: false };
+    var lo = +pl[1], hi = +pl[2];
+    if (st.indexOf("·") < 0 && hi - lo + 1 > 2) return { ini: lo, fin: hi, rr: true };
+    var ini = Math.floor((lo - 1) / 8) * 8 + 1;
+    return { ini: ini, fin: ini + 7, rr: false };
+  }
+  function qfIndex(stage) {
+    var rest = String(stage || "").replace(/puestos\s*\d+\s*-\s*\d+\s*·?\s*/i, "");
+    if (!/cuartos/i.test(rest)) return 0;
+    var num = /(\d+)\s*$/.exec(rest);
+    return num ? +num[1] : 0;
+  }
+  function sideAdv(m) {
+    if (!m || !played(m)) return null;
+    if (m.hs !== m.as) return m.hs > m.as ? "h" : "a";
+    if (m.hp != null && m.ap != null && m.hp !== m.ap) return m.hp > m.ap ? "h" : "a";
+    return null;
+  }
+  function codeAdv(m) {
+    var s = sideAdv(m);
+    if (!s) return { w: null, l: null };
+    return s === "h" ? { w: m.home, l: m.away } : { w: m.away, l: m.home };
+  }
+  function pairMatch(list, a, b) {
+    if (!a || !b) return null;
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if ((m.home === a && m.away === b) || (m.home === b && m.away === a)) return m;
     }
-    return '<div class="ko-m' + (isSwe(m) ? " has-me" : "") + '">' + row(m.home, m.hs, m.as) + row(m.away, m.as, m.hs) +
-      '<div class="ko-when">' + (pens ? T().koPens + " · " : "") + esc(done ? fmtDate(m.date || m.day, { weekday: "short", day: "numeric", month: "short" }) : whenTxt(m)) +
-      (!done && m.venue ? " · " + esc(loc(m, "venue")) : "") + "</div></div>";
+    return null;
+  }
+  function slotHtml(o) {
+    var m = o.m, home = m ? m.home : o.a, away = m ? m.away : o.b, done = m && played(m);
+    var pens = done && m.hs === m.as && m.hp != null && m.ap != null;
+    var adv = done ? sideAdv(m) : null;
+    function row(code, ph, seed, g, pen, win) {
+      return '<div class="ko-t' + (win ? " is-win" : "") + (code === D.player.team ? " is-me" : "") + (code ? "" : " is-ph") + '">' +
+        (seed ? '<i class="ko-seed">' + seed + "</i>" : "") + (code ? flag(code) : "") +
+        "<span>" + esc(code ? tname(code) : ph) + "</span><b>" + (done ? g + (pen != null ? " <small>(" + pen + ")</small>" : "") : "") + "</b></div>";
+    }
+    var me = home === D.player.team || away === D.player.team || (m && isSwe(m));
+    var when = "";
+    if (m && done) when = (pens ? T().koPens + " · " : "") + fmtDate(m.date || m.day, { weekday: "short", day: "numeric", month: "short" });
+    else if (m && (m.date || m.day)) when = whenTxt(m) + (m.venue ? " · " + loc(m, "venue") : "");
+    else if (o.day) when = o.day;
+    return '<div class="ko-m' + (me ? " has-me" : "") + (!home && !away ? " is-tbd" : "") + (o.tone ? " is-" + o.tone : "") + '">' +
+      (o.title ? '<div class="ko-cap">' + esc(o.title) + "</div>" : "") +
+      row(home, o.phA, o.seedA, done ? m.hs : "", pens ? m.hp : null, adv === "h") +
+      row(away, o.phB, o.seedB, done ? m.as : "", pens ? m.ap : null, adv === "a") +
+      (when ? '<div class="ko-when">' + esc(when) + "</div>" : "") + "</div>";
   }
   function bracketsHtml() {
-    var by = {};
+    var bands = {};
     D.matches.forEach(function (m) {
-      var k = koInfo(m); if (!k) return;
-      var b = by[k.key] = by[k.key] || { lo: k.lo, hi: k.hi, qf: [], sf: [], f: [], x: [] };
-      b[k.round].push({ m: m, idx: k.idx });
+      var b = bandOf(m.stage); if (!b) return;
+      var id = b.ini + "-" + b.fin;
+      var g = bands[id] = bands[id] || { ini: b.ini, fin: b.fin, rr: false, qf: [null, null, null, null], rest: [] };
+      if (b.rr) { g.rr = true; g.rest.push(m); return; }
+      var qi = qfIndex(m.stage);
+      if (qi >= 1 && qi <= 4 && !g.qf[qi - 1]) g.qf[qi - 1] = m;
+      else g.rest.push(m);
     });
-    var keys = Object.keys(by).sort(function (a, b) { return by[a].lo - by[b].lo; });
-    if (!keys.length) return "";
-    function col(list, n, cls, title) {
-      list.sort(function (a, b) { return a.idx - b.idx; });
-      var cells = [];
-      for (var i = 0; i < n; i++) {
-        var hit = list.filter(function (x) { return x.idx === i + 1; })[0] || (list[i] && !list[i].idx ? list[i] : null);
-        cells.push(koCell(hit ? hit.m : null));
-      }
-      return '<div class="ko-col ' + cls + '"><div class="ko-h">' + title + '</div><div class="ko-cells">' + cells.join("") + "</div></div>";
+    var ids = Object.keys(bands).filter(function (id) {
+      var g = bands[id];
+      return g.rr || g.qf.some(Boolean) || g.rest.length;
+    }).sort(function (a, b) { return bands[a].ini - bands[b].ini; });
+    if (!ids.length) return "";
+    var swe = D.player.team;
+    function hasSwe(g) {
+      return g.qf.concat(g.rest).some(function (m) { return m && isSwe(m); });
     }
-    var sweKey = null;
-    keys.forEach(function (k) { ["qf", "sf", "f", "x"].forEach(function (r) { by[k][r].forEach(function (x) { if (isSwe(x.m)) sweKey = k; }); }); });
-    var html = keys.map(function (k) {
-      var b = by[k];
-      var title = k === "1-8" ? T().koMain : T().koPlaces + b.lo + "–" + b.hi;
-      var body;
-      if (b.qf.length) {
-        var q = Math.max(4, b.qf.length);
-        body = '<div class="ko-tree">' + col(b.qf, q, "qf", T().koQF) + col(b.sf, Math.max(q / 2, b.sf.length), "sf", T().koSF) + col(b.f, 1, "f", T().koF) + "</div>";
-      } else {
-        body = '<div class="ko-list">' + b.sf.concat(b.f, b.x).map(function (x) {
-          return '<div class="ko-item"><div class="ko-h">' + esc(stageLbl(x.m)) + "</div>" + koCell(x.m) + "</div>";
-        }).join("") + "</div>";
+    function tree(g) {
+      var q = g.qf, rest = g.rest, ini = g.ini;
+      var w = q.map(function (m) { return codeAdv(m).w; });
+      var l = q.map(function (m) { return codeAdv(m).l; });
+      function later(a, b) { return pairMatch(rest, a, b); }
+      var sf1 = later(w[0], w[3]), sf2 = later(w[1], w[2]);
+      var lsf1 = later(l[0], l[3]), lsf2 = later(l[1], l[2]);
+      var finW1 = codeAdv(sf1).w, finW2 = codeAdv(sf2).w, finL1 = codeAdv(sf1).l, finL2 = codeAdv(sf2).l;
+      var lfinW1 = codeAdv(lsf1).w, lfinW2 = codeAdv(lsf2).w, lfinL1 = codeAdv(lsf1).l, lfinL2 = codeAdv(lsf2).l;
+      function qfSlot(i) {
+        var m = q[i];
+        return slotHtml({ m: m, a: m && m.home, b: m && m.away, phA: T().koTbd, phB: T().koTbd,
+          seedA: ini + i, seedB: ini + 7 - i, title: T().koQF + " " + (i + 1) });
       }
-      var open = k === "1-8" || k === sweKey;
-      return '<details class="ko-br' + (k === sweKey ? " is-me" : "") + '"' + (open ? " open" : "") + "><summary><h3>" + esc(title) +
-        (k === sweKey ? ' <span class="ko-tag">' + flag(D.player.team) + esc(tname(D.player.team)) + "</span>" : "") + "</h3></summary>" + body + "</details>";
+      function phSlot(m, a, b, phA, phB, title, tone, day) {
+        return slotHtml({ m: m, a: a, b: b, phA: phA, phB: phB, title: title, tone: tone, day: m ? "" : day });
+      }
+      var main = '<div class="ko-board">' +
+        '<div class="ko-col"><div class="ko-h">' + T().koQF + " <span>" + esc(koDay("qf")) + "</span></div>" +
+          '<div class="ko-pair">' + qfSlot(0) + qfSlot(3) + "</div>" +
+          '<div class="ko-pair">' + qfSlot(1) + qfSlot(2) + "</div></div>" +
+        '<div class="ko-col"><div class="ko-h">' + T().koSF + " <span>" + esc(koDay("sf")) + "</span></div>" +
+          phSlot(sf1, w[0], w[3], T().koWinQF(1), T().koWinQF(4), T().koSFm + " 1", "", koDay("sf")) +
+          phSlot(sf2, w[1], w[2], T().koWinQF(2), T().koWinQF(3), T().koSFm + " 2", "", koDay("sf")) +
+        "</div>" +
+        '<div class="ko-col"><div class="ko-h">' + T().koFinals + " <span>" + esc(koDay("fin")) + "</span></div>" +
+          phSlot(later(finW1, finW2), finW1, finW2, T().koWinSF(1), T().koWinSF(2), (ini === 1 ? T().koF + " · " : "") + placePair(ini), "gold", koDay("fin")) +
+          phSlot(later(finL1, finL2), finL1, finL2, T().koLoseSF(1), T().koLoseSF(2), placePair(ini + 2), "bronze", koDay("fin")) +
+        "</div></div>";
+      var cons = '<div class="ko-cons"><div class="ko-cons-h"><h3>' + esc(T().koPlaces + (ini + 4) + "–" + (ini + 7)) + "</h3><p>" + esc(T().koConsol) + "</p></div>" +
+        '<div class="ko-board ko-board--cons">' +
+          '<div class="ko-col"><div class="ko-h">' + T().koSF + " <span>" + esc(koDay("sf")) + "</span></div>" +
+            phSlot(lsf1, l[0], l[3], T().koLoseQF(1), T().koLoseQF(4), T().koSFm + " 1", "", koDay("sf")) +
+            phSlot(lsf2, l[1], l[2], T().koLoseQF(2), T().koLoseQF(3), T().koSFm + " 2", "", koDay("sf")) +
+          "</div>" +
+          '<div class="ko-col"><div class="ko-h">' + T().koFinals + " <span>" + esc(koDay("fin")) + "</span></div>" +
+            phSlot(later(lfinW1, lfinW2), lfinW1, lfinW2, T().koWinSF(1), T().koWinSF(2), placePair(ini + 4), "", koDay("fin")) +
+            phSlot(later(lfinL1, lfinL2), lfinL1, lfinL2, T().koLoseSF(1), T().koLoseSF(2), placePair(ini + 6), "", koDay("fin")) +
+          "</div></div></div>";
+      return main + cons;
+    }
+    var html = ids.map(function (id) {
+      var g = bands[id];
+      var mine = hasSwe(g);
+      var title = g.ini === 1 && !g.rr ? T().koMain + " · " + T().koPlaces.trim() + " 1–8" : T().koPlaces + g.ini + "–" + g.fin;
+      var body = g.rr || !g.qf.some(Boolean)
+        ? '<div class="ko-list">' + g.rest.map(function (m) {
+            return '<div class="ko-item"><div class="ko-h">' + esc(stageLbl(m)) + "</div>" + slotHtml({ m: m, title: "" }) + "</div>";
+          }).join("") + "</div>"
+        : tree(g);
+      return '<details class="ko-br' + (mine ? " is-me" : "") + '"' + (g.ini === 1 || mine ? " open" : "") + "><summary><h3>" + esc(title) +
+        (mine ? ' <span class="ko-tag">' + flag(swe) + esc(tname(swe)) + "</span>" : "") + "</h3></summary>" + body + "</details>";
     });
-    // Sveriges grupp först efter titelträdet
     return '<div class="ko-wrap">' + html.join("") + '</div><p class="cr-muted">' + T().koNote + "</p>";
   }
 
@@ -568,6 +669,16 @@
       (evByReport[e.report_id] = evByReport[e.report_id] || []).push(e);
     });
     var out = {};
+    (res.llaves || []).filter(function (p) { return p.category_id === 3; }).forEach(function (p) {
+      var h = codeOf(p.a), a = codeOf(p.b); if (!h || !a) return;
+      var tm = p.time || "", sa = SANTA_ANA_PITCHES.indexOf(+p.pitch) >= 0, place = sa ? "Santa Ana" : "Proyecto Gol";
+      out[[h, a].sort().join("-") + "|" + p.date] = {
+        group: grp(p.stage), stage: p.stage, home: h, away: a, day: p.date,
+        date: tm ? p.date + "T" + (tm.length === 4 ? "0" + tm : tm) + ":00-06:00" : null,
+        venue: p.pitch ? place + ", plan " + p.pitch : "", venue_es: p.pitch ? place + ", cancha " + p.pitch : "",
+        hs: null, as: null
+      };
+    });
     (sched.partidos || []).filter(function (p) { return p.cup === CUP; }).forEach(function (p) {
       var h = codeOf(p.a), a = codeOf(p.b); if (!h || !a) return;
       var st = p.stage || p.group;
@@ -585,6 +696,7 @@
       if (!m.stage) m.stage = p.stage;
       m.home = h; m.away = a;
       if (p.jugado) { m.hs = p.ga; m.as = p.gb; }
+      if (p.pa != null && p.pb != null) { m.hp = p.pa; m.ap = p.pb; }
       var ids = {}; ids[p.a.id] = h; ids[p.b.id] = a;
       m.events = (evByReport[p.id] || []).map(function (e) {
         var team = ids[e.team_id] || null;
