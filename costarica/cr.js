@@ -30,7 +30,9 @@
       koWinSF: function (n) { return "Vinnare semi " + n; }, koLoseSF: function (n) { return "Förlorare semi " + n; },
       koConsol: "Den som förlorar kvartsfinalen spelar vidare om de här platserna.",
       koNote: "Ingen förlängning: oavgjort avgörs på straffar. Semifinaler och placeringsmatcher fylls i när resultatet är inne. Vinnaren i kvarts 1 möter vinnaren i kvarts 4, kvarts 2 möter kvarts 3.",
-      koPens: "straffar", numTitle: "Turneringen i siffror"
+      koPens: "straffar", numTitle: "Turneringen i siffror",
+      finalTitle: "Slutställning", overLbl: "Turneringen är slut", ofN: " av ", placeLbl: "plats",
+      champTxt: function (c, r) { return c + " vann Morell Cup. Finalen: " + r + "."; }
     },
     es: {
       locale: "es-UY", tz: "America/Montevideo", tzLbl: "hora de Uruguay",
@@ -52,7 +54,9 @@
       koWinSF: function (n) { return "Ganador semi " + n; }, koLoseSF: function (n) { return "Perdedor semi " + n; },
       koConsol: "Los que pierden en cuartos siguen jugando por estos puestos.",
       koNote: "Sin alargue: un empate se define por penales. Las semifinales y las finales se llenan a medida que se reportan los resultados. El ganador de cuartos 1 se cruza con el de cuartos 4, y el de cuartos 2 con el de cuartos 3.",
-      koPens: "penales", numTitle: "El torneo en números"
+      koPens: "penales", numTitle: "El torneo en números",
+      finalTitle: "Posiciones finales", overLbl: "Terminó el torneo", ofN: " de ", placeLbl: "puesto",
+      champTxt: function (c, r) { return c + " ganó la Morell Cup. La final: " + r + "."; }
     }
   };
 
@@ -199,7 +203,16 @@
         '<div class="cr-next-vs">' + flag(D.player.team, "lg") + "<span>" + esc(tname(D.player.team)) + " – " + esc(tname(opp)) + "</span>" + flag(opp, "lg") + "</div>" +
         '<div class="cr-next-when">' + esc(whenTxt(nm)) + '</div><div class="cr-countdown" data-t="' + esc(nm.date) + '"></div></div>';
     } else {
-      next = '<div class="cr-next"><div class="cr-next-lbl">' + T().next + '</div><div class="cr-next-when">' + T().noSchedule + "</div></div>";
+      var fp = finalPlaces(), myPlace = 0;
+      Object.keys(fp.places).forEach(function (k) { if (fp.places[k] === D.player.team) myPlace = +k; });
+      if (myPlace) {
+        var champ = fp.places[1];
+        next = '<div class="cr-next cr-over"><div class="cr-next-lbl">' + T().overLbl + "</div>" +
+          '<div class="cr-next-vs">' + flag(D.player.team, "lg") + "<span>" + esc(tname(D.player.team)) + ": " + esc(ordPlace(myPlace)) + T().ofN + "24</span></div>" +
+          (champ && fp.finalM ? '<div class="cr-next-when">' + esc(T().champTxt(tname(champ), resultTxt(fp.finalM))) + "</div>" : "") + "</div>";
+      } else {
+        next = '<div class="cr-next"><div class="cr-next-lbl">' + T().next + '</div><div class="cr-next-when">' + T().noSchedule + "</div></div>";
+      }
     }
     return '<section class="cr-hero">' +
       '<div class="cr-hero-txt"><div class="cr-kicker">' + esc(D.tournament.edition) + " · " + esc(D.tournament.cup) + "</div>" +
@@ -316,6 +329,8 @@
   }
   function stageLbl(m) {
     var k = koInfo(m); if (!k) return "";
+    var dl = deciderLo(m.stage);
+    if (dl) return dl === 1 ? T().koF : (lang === "es" ? "Por el puesto " + dl : "Match om plats " + dl);
     var r = k.round === "qf" ? T().koQF : k.round === "sf" ? T().koSF : k.round === "f" ? T().koF : k.label;
     return (k.key === "1-8" ? "" : T().koPlaces + k.lo + "–" + k.hi + " · ") + r + (k.idx && k.round !== "f" ? " " + k.idx : "");
   }
@@ -466,6 +481,42 @@
     return '<div class="ko-wrap">' + html.join("") + '</div><p class="cr-muted">' + T().koNote + "</p>";
   }
 
+
+  /* ---------- Slutställning ----------
+     Varje placeringsmatch avgör två platser: "Final" 1–2, "Tercer lugar" 3–4, "Quinto lugar" 5–6,
+     "Séptimo lugar" 7–8 och "Puestos X-Y" när Y = X + 1. Vinnaren (även på straffar) får den högre. */
+  function deciderLo(stage) {
+    var st = String(stage || "").trim();
+    if (/^final$/i.test(st)) return 1;
+    if (/tercer/i.test(st)) return 3;
+    if (/quinto/i.test(st)) return 5;
+    if (/s[eé]ptimo/i.test(st)) return 7;
+    var pl = /^puestos\s*(\d+)\s*-\s*(\d+)\s*$/i.exec(st);
+    return pl && +pl[2] === +pl[1] + 1 ? +pl[1] : 0;
+  }
+  function finalPlaces() {
+    var places = {}, finalM = null;
+    D.matches.forEach(function (m) {
+      var lo = deciderLo(m.stage); if (!lo) return;
+      if (lo === 1) finalM = m;
+      var r = codeAdv(m); if (!r.w) return;
+      places[lo] = r.w; places[lo + 1] = r.l;
+    });
+    return { places: places, n: Object.keys(places).length, finalM: finalM };
+  }
+  function finalTableHtml(fp) {
+    var rows = [];
+    for (var i = 1; i <= 24; i++) {
+      var c = fp.places[i]; if (!c) continue;
+      rows.push('<tr class="' + (c === D.player.team ? "is-me" : "") + '"><td class="pos">' + i + '</td><td class="tm">' + flag(c) + "<span>" + esc(tname(c)) + "</span></td></tr>");
+    }
+    return '<table class="cr-table cr-final"><tbody>' + rows.join("") + "</tbody></table>";
+  }
+  function resultTxt(m) {
+    var t = tname(m.home) + "–" + tname(m.away) + " " + m.hs + "–" + m.as;
+    if (m.hs === m.as && m.hp != null) t += " (" + m.hp + "–" + m.ap + (lang === "es" ? " por " : " på ") + T().koPens + ")";
+    return t;
+  }
   /* ---------- Turneringen i siffror (räknas fram ur den officiella datan vid varje uppdatering) ---------- */
   function numbersHtml() {
     var es = lang === "es", me = D.player.team;
@@ -598,13 +649,17 @@
     });
     var others = Object.keys(D.groups).filter(function (g) { return g !== "D"; });
     var ko = bracketsHtml(), nums = numbersHtml();
+    var fpx = finalPlaces(), over = fpx.n >= 24;
     view.innerHTML = heroHtml() +
       '<div class="cr-grid">' +
         '<section class="cr-card cr-card--main"><h2>' + T().sweMatches + '</h2><ul class="cr-matches">' + sweMatches.map(matchHtml).join("") + "</ul></section>" +
-        '<section class="cr-card"><h2>' + T().group + " D</h2>" + tableHtml("D", true) + '<p class="cr-muted">' + esc(loc(D.tournament, "format")) + "</p></section>" +
+        (over ? '<section class="cr-card"><h2>' + T().finalTitle + " · Morell Cup</h2>" + finalTableHtml(fpx) + "</section>" +
+                '<section class="cr-card"><h2>' + T().news + "</h2>" + feedHtml() + "</section>" +
+                '<section class="cr-card"><h2>' + T().group + " D</h2>" + tableHtml("D", true) + '<p class="cr-muted">' + esc(loc(D.tournament, "format")) + "</p></section>" : "") +
+        (!over ? '<section class="cr-card"><h2>' + T().group + " D</h2>" + tableHtml("D", true) + '<p class="cr-muted">' + esc(loc(D.tournament, "format")) + "</p></section>" : "") +
         (ko ? '<section class="cr-card cr-span cr-ko"><h2>' + T().koTitle + "</h2>" + ko + "</section>" : "") +
-        '<section class="cr-card"><h2>' + T().news + "</h2>" + feedHtml() + "</section>" +
-        '<section class="cr-card"><h2>' + T().schedTitle + "</h2>" + scheduleHtml() + "</section>" +
+        (!over ? '<section class="cr-card"><h2>' + T().news + "</h2>" + feedHtml() + "</section>" +
+                 '<section class="cr-card"><h2>' + T().schedTitle + "</h2>" + scheduleHtml() + "</section>" : "") +
         (nums ? '<section class="cr-card cr-span"><h2>' + T().numTitle + " · Morell Cup</h2>" + nums + "</section>" : "") +
         '<section class="cr-card"><h2>' + T().scorersTitle + " · Morell Cup</h2>" + scorersHtml() + "</section>" +
         '<section class="cr-card"><h2>' + T().pressTitle + "</h2>" + pressHtml() + "</section>" +

@@ -232,3 +232,9 @@ details.cr-others[open] > summary { margin-bottom: 14px; }
 }
 .cr-flag--cat { display: inline-block; background: repeating-linear-gradient(180deg, #fcdd09 0 11.1%, #da121a 11.1% 22.2%); }
 .cr-card, .cr-ko { min-width: 0; }
+
+/* ---------- Efter turneringen ---------- */
+.cr-over .cr-next-vs span { font-size: 26px; }
+
+.cr-final td.pos { width: 34px; }
+.cr-final tr:nth-child(-n+3) td.pos { color: #f2c230; font-weight: 700; }
